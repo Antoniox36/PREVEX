@@ -2,9 +2,9 @@
 
 Última actualización: 14 de diciembre de 2026.
 
-Fase actual: 14 - Reportes y estad?sticas completada.
+Fase actual: 15 - Configuración completada.
 
-Siguiente fase: 15 - Configuraci?n.
+Siguiente fase: 16 - Pruebas integrales.
 
 ## Convenciones
 
@@ -473,43 +473,66 @@ Renovación programada para el 14 de junio de 2027.
 - [x] Pruebas automatizadas implementadas.
 - [x] Validación manual del flujo principal.
 
-## Fase 14. Reportes y estad?sticas
+## Fase 14. Reportes y estadísticas
 
 - [x] Centro de reportes.
-- [x] Exportaci?n de documentos PDF.
-- [x] Exportaci?n de archivos Excel.
+- [x] Exportación de documentos PDF.
+- [x] Exportación de archivos Excel.
 - [x] Resumen general de seguridad laboral.
 - [x] Directorio de personal.
 - [x] Matriz de riesgos laborales.
 - [x] Reporte de accidentes e incidentes.
-- [x] Reporte de inventario de protecci?n.
+- [x] Reporte de inventario de protección.
 - [x] Reporte de entregas de equipos.
 - [x] Reporte de inspecciones y hallazgos.
 - [x] Reporte de medidas correctivas.
-- [x] Filtros por ?rea de trabajo.
-- [x] Filtros por per?odo.
-- [x] Validaci?n de fechas.
-- [x] Estad?sticas administrativas.
-- [x] Indicadores por ?rea.
+- [x] Filtros por área de trabajo.
+- [x] Filtros por período.
+- [x] Validación de fechas.
+- [x] Estadísticas administrativas.
+- [x] Indicadores por área.
 - [x] Identidad empresarial en documentos.
-- [x] Identificaci?n del usuario generador.
-- [x] Numeraci?n autom?tica de p?ginas.
+- [x] Identificación del usuario generador.
+- [x] Numeración automática de páginas.
 - [x] Encabezados repetidos en documentos PDF.
-- [x] Filtros autom?ticos en Excel.
+- [x] Filtros automáticos en Excel.
 - [x] Formato de fechas en Excel.
-- [x] Protecci?n de textos frente a f?rmulas.
-- [x] Correcci?n de advertencias de WTForms.
+- [x] Protección de textos frente a fórmulas.
+- [x] Corrección de advertencias de WTForms.
 - [x] Ajuste de columnas en documentos PDF.
-- [x] Pruebas automatizadas de exportaci?n.
-- [x] Validaci?n manual de reportes.
+- [x] Pruebas automatizadas de exportación.
+- [x] Validación manual de reportes.
 
 ## Fase 15. Configuración
 
-- [ ] Información empresarial.
-- [ ] Gestión de usuarios.
-- [ ] Cambio de contraseñas.
-- [ ] Control de accesos.
-- [ ] Respaldos.
+- [x] Información empresarial.
+- [x] Edición de datos empresariales.
+- [x] Gestión de usuarios.
+- [x] Registro de cuentas vinculadas a empleados.
+- [x] Exclusión de empleados con cuentas existentes.
+- [x] Asignación de roles.
+- [x] Activación y desactivación de cuentas.
+- [x] Cambio de contraseñas.
+- [x] Restablecimiento administrativo de contraseñas.
+- [x] Almacenamiento de contraseñas mediante hash.
+- [x] Control de accesos.
+- [x] Restricción de acceso a supervisores.
+- [x] Protección de la cuenta administrativa propia.
+- [x] Invalidación de sesiones anteriores por cambio de clave o rol.
+- [x] Confirmación de operaciones administrativas.
+- [x] Generación de respaldos SQLite.
+- [x] Verificación de integridad del respaldo.
+- [x] Descarga de respaldos.
+- [x] Buscador de cuentas.
+- [x] Pruebas automatizadas.
+- [x] Validación manual.
+
+### Resultado de las pruebas
+
+- Pruebas anteriores: 81.
+- Pruebas nuevas: 7.
+- Total de pruebas superadas: 88.
+- Advertencias de obsolescencia detectadas: 0.
 
 ## Fase 16. Pruebas integrales
 
@@ -547,7 +570,7 @@ Renovación programada para el 14 de junio de 2027.
 - [ ] Ejecutable para Windows.
 - [ ] Verificación de funcionamiento.
 - [ ] Explicación del uso del sistema.
-- [ ] Video de avance.
+- [x] Video de avance.
 
 ## Material técnico complementario
 

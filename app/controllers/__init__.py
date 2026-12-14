@@ -1,64 +1,54 @@
-from app.controllers.auth_controller import (
-    auth_bp
-)
+from .auth_controller import auth_bp
 
-from app.controllers.dashboard_controller import (
-    dashboard_bp
-)
+from .dashboard_controller import dashboard_bp
 
-from app.controllers.riesgo_controller import (
-    riesgos_bp
-)
+from .riesgo_controller import riesgos_bp
 
-from app.controllers.organizacion_controller import (
-    organizacion_bp
-)
+from .organizacion_controller import organizacion_bp
 
-from app.controllers.empleado_controller import (
-    empleados_bp
-)
+from .empleado_controller import empleados_bp
 
-from app.controllers.incidente_controller import (
-    incidentes_bp
-)
+from .incidente_controller import incidentes_bp
 
-from app.controllers.equipo_controller import (
-    equipos_bp
-)
+from .equipo_controller import equipos_bp
 
-from app.controllers.inspeccion_controller import (
-    inspecciones_bp
-)
+from .inspeccion_controller import inspecciones_bp
 
-from app.controllers.medida_controller import (
-    medidas_bp
-)
+from .medida_controller import medidas_bp
 
-from app.controllers.reporte_controller import (
-    reportes_bp
-)
+from .reporte_controller import reportes_bp
+
+from .configuracion_controller import configuracion_bp
 
 
 def registrar_controladores(app):
 
     """Registra todos los Blueprints de PREVEX."""
 
-    app.register_blueprint(auth_bp)
+    for bp in (
 
-    app.register_blueprint(dashboard_bp)
+        auth_bp,
 
-    app.register_blueprint(riesgos_bp)
+        dashboard_bp,
 
-    app.register_blueprint(organizacion_bp)
+        riesgos_bp,
 
-    app.register_blueprint(empleados_bp)
+        organizacion_bp,
 
-    app.register_blueprint(incidentes_bp)
+        empleados_bp,
 
-    app.register_blueprint(equipos_bp)
+        incidentes_bp,
 
-    app.register_blueprint(inspecciones_bp)
+        equipos_bp,
 
-    app.register_blueprint(medidas_bp)
-    
-    app.register_blueprint(reportes_bp)
+        inspecciones_bp,
+
+        medidas_bp,
+
+        reportes_bp,
+
+        configuracion_bp
+
+    ):
+
+        app.register_blueprint(bp)

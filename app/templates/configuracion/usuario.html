@@ -1,0 +1,24 @@
+{% extends "configuracion/empresa.html" %}
+
+
+{% block ayuda %}
+
+<div class="risk-help">
+
+    {% if f.username is defined %}
+
+        Solo aparecen empleados activos sin cuenta.
+        Usa entre 12 y 128 caracteres para
+        la nueva contraseña.
+
+    {% else %}
+
+        Desmarca «Cuenta activa» para suspender
+        el acceso. Se conservará el expediente
+        del empleado.
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

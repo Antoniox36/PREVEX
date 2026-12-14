@@ -1,0 +1,83 @@
+{% extends "configuracion/index.html" %}
+
+
+{% block cuerpo %}
+
+<form
+    class="px-card risk-form-card cfg-form"
+    method="post"
+>
+
+    {{ f.hidden_tag() }}
+
+
+    {% block ayuda %}
+
+        <div class="risk-help">
+
+            El nombre aparecerá en la barra superior
+            y en los nuevos reportes.
+
+        </div>
+
+    {% endblock %}
+
+
+    {% for campo in f
+        if campo.type not in [
+            'HiddenField',
+            'CSRFTokenField'
+        ]
+    %}
+
+        <div class="risk-field">
+
+            {% if campo.type == 'BooleanField' %}
+
+                <label>
+
+                    {{ campo() }}
+
+                    {{ campo.label.text }}
+
+                </label>
+
+            {% else %}
+
+                {{ campo.label }}
+
+                {{ campo(class="risk-input") }}
+
+            {% endif %}
+
+
+            {% for error in campo.errors %}
+
+                <small
+                    role="alert"
+                    class="text-danger"
+                >
+
+                    {{ error }}
+
+                </small>
+
+            {% endfor %}
+
+        </div>
+
+    {% endfor %}
+
+
+    <button
+        type="submit"
+        class="px-btn px-btn-primary"
+    >
+
+        Guardar cambios
+
+    </button>
+
+</form>
+
+{% endblock %}

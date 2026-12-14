@@ -1,0 +1,251 @@
+{% extends "layouts/dashboard.html" %}
+
+
+{% block page_title %}
+{{ titulo }}
+{% endblock %}
+
+
+{% block page_styles %}
+
+{% for hoja in [
+    'dashboard',
+    'riesgos',
+    'configuracion'
+] %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/' ~ hoja ~ '.css') }}"
+>
+
+{% endfor %}
+
+{% endblock %}
+
+
+{% block page_scripts %}
+
+<script
+    defer
+    src="{{ url_for('static', filename='js/configuracion.js') }}"
+></script>
+
+{% endblock %}
+
+
+{% block dashboard_content %}
+
+<div class="risk-page cfg">
+
+    <header class="px-page-header">
+
+        <h1 class="px-page-title">
+            {{ titulo }}
+        </h1>
+
+        {% if usuarios is defined %}
+
+            <a
+                class="px-btn px-btn-primary"
+                href="{{ url_for('.nuevo') }}"
+            >
+                + Crear usuario
+            </a>
+
+        {% else %}
+
+            <a
+                class="risk-outline-btn"
+                href="{{ url_for('.index') }}"
+            >
+                Volver
+            </a>
+
+        {% endif %}
+
+    </header>
+
+
+    {% block cuerpo %}
+
+    <div class="cfg-grid">
+
+
+        <!-- INFORMACIÓN EMPRESARIAL -->
+
+        <section class="px-card risk-form-card">
+
+            <h2 class="px-card-title">
+
+                Información empresarial
+
+            </h2>
+
+            <strong>
+
+                {{ empresa.nombre }}
+
+            </strong>
+
+            <div>
+
+                {{ empresa.actividad_economica }}
+
+            </div>
+
+            <a
+                class="risk-outline-btn"
+                href="{{ url_for('.empresa') }}"
+            >
+
+                Editar empresa
+
+            </a>
+
+        </section>
+
+
+        <!-- RESPALDOS -->
+
+        <form
+            class="px-card risk-form-card"
+            action="{{ url_for('.descargar') }}"
+            method="post"
+        >
+
+            {{ f.hidden_tag() }}
+
+            <h2 class="px-card-title">
+
+                Respaldo de SQLite
+
+            </h2>
+
+            <div>
+
+                La copia contiene todos los registros
+                y datos de acceso protegidos por hash.
+                Guárdala en un lugar privado.
+
+            </div>
+
+            <div class="risk-field">
+
+                {{ f.actual.label }}
+
+                {{ f.actual(class="risk-input") }}
+
+            </div>
+
+            <button
+                type="submit"
+                class="risk-outline-btn"
+            >
+
+                Descargar respaldo
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- CUENTAS DE USUARIO -->
+
+    <section class="px-card risk-form-card">
+
+        <h2 class="px-card-title">
+
+            Cuentas de usuario · {{ usuarios|length }}
+
+        </h2>
+
+
+        <input
+            class="risk-input"
+            type="search"
+            id="buscar-cuenta"
+            placeholder="Buscar usuario, empleado o rol"
+            aria-label="Buscar cuenta"
+        >
+
+
+        {% for u in usuarios %}
+
+            <div class="cfg-fila">
+
+                <div>
+
+                    <strong>
+
+                        {{ u.nombre_visible }}
+
+                    </strong>
+
+                    <br>
+
+                    {{ u.username }}
+
+                    ·
+
+                    {{ u.rol.nombre }}
+
+                </div>
+
+
+                <span
+                    class="risk-tag {{ 'risk-low' if u.is_active else 'risk-critical' }}"
+                >
+
+                    {{ 'Activa' if u.is_active else 'Inactiva' }}
+
+                </span>
+
+
+                {% if u.id != current_user.id %}
+
+                    <a
+                        class="risk-outline-btn"
+                        href="{{ url_for('.acceso', id=u.id) }}"
+                    >
+
+                        Editar acceso
+
+                    </a>
+
+                {% endif %}
+
+
+                <a
+                    class="risk-outline-btn"
+                    href="{{ url_for('.clave', id=u.id) }}"
+                >
+
+                    {{
+                        'Mi contraseña'
+                        if u.id == current_user.id
+                        else 'Restablecer contraseña'
+                    }}
+
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+
+        <p id="sin-cuentas" hidden>
+
+            Sin coincidencias.
+
+        </p>
+
+    </section>
+
+    {% endblock %}
+
+</div>
+
+{% endblock %}

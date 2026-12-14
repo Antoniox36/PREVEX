@@ -1,44 +1,32 @@
-{% macro menu_item(icono, nombre, endpoint=None) %}
+{% macro item(icono, nombre, ruta, tipo=None) %}
 
-    {% if endpoint %}
+    {% set activo =
+        request.blueprint == ruta.split('.')[0]
+        and (
+            not tipo
+            or (request.view_args or {}).get('tipo') == tipo
+        )
+    %}
 
-        {% set activo = request.blueprint == endpoint.split('.')[0] %}
+    <a
+        href="{{ url_for(ruta, tipo=tipo) if tipo else url_for(ruta) }}"
+        class="sidebar-link {{ 'active' if activo else '' }}"
+        title="{{ nombre }}"
+        aria-label="{{ nombre }}"
+        {% if activo %}
+            aria-current="page"
+        {% endif %}
+    >
 
-        <a
-            href="{{ url_for(endpoint) }}"
-            class="sidebar-link {% if activo %}active{% endif %}"
-            title="{{ nombre }}"
-            aria-label="{{ nombre }}"
-            {% if activo %}aria-current="page"{% endif %}
-        >
+        <i data-lucide="{{ icono }}"></i>
 
-            <i data-lucide="{{ icono }}"></i>
+        <span class="sidebar-text">
 
-            <span class="sidebar-text">
-                {{ nombre }}
-            </span>
+            {{ nombre }}
 
-        </a>
+        </span>
 
-    {% else %}
-
-        <button
-            type="button"
-            class="sidebar-link sidebar-pending"
-            title="{{ nombre }} - Próximamente"
-            aria-label="{{ nombre }} - Próximamente"
-            disabled
-        >
-
-            <i data-lucide="{{ icono }}"></i>
-
-            <span class="sidebar-text">
-                {{ nombre }}
-            </span>
-
-        </button>
-
-    {% endif %}
+    </a>
 
 {% endmacro %}
 
@@ -49,7 +37,7 @@
     aria-label="Menú principal"
 >
 
-    <!-- Identidad visual -->
+    <!-- IDENTIDAD VISUAL -->
 
     <div class="sidebar-header">
 
@@ -66,7 +54,9 @@
             >
 
             <span class="sidebar-brand-name">
+
                 PREVEX
+
             </span>
 
         </a>
@@ -84,19 +74,23 @@
 
     </div>
 
-    <!-- Navegación -->
+
+    <!-- NAVEGACIÓN -->
 
     <nav class="sidebar-navigation">
+
 
         <!-- GENERAL -->
 
         <div class="sidebar-group">
 
             <p class="sidebar-group-title">
+
                 General
+
             </p>
 
-            {{ menu_item(
+            {{ item(
                 "layout-dashboard",
                 "Resumen",
                 "dashboard.index"
@@ -104,93 +98,75 @@
 
         </div>
 
-<!-- ORGANIZACIÓN -->
 
-<div class="sidebar-group">
+        <!-- ORGANIZACIÓN -->
 
-    <p class="sidebar-group-title">
-        Organización
-    </p>
+        <div class="sidebar-group">
 
-    {{ menu_item(
-        "users",
-        "Personal",
-        "empleados.index"
-    ) }}
+            <p class="sidebar-group-title">
 
-    <a
-        href="{{ url_for('organizacion.index', tipo='areas') }}"
-        class="sidebar-link
-        {% if request.blueprint == 'organizacion'
-        and request.view_args.get('tipo') == 'areas' %}
-            active
-        {% endif %}"
-        title="Áreas"
-        aria-label="Áreas"
-    >
+                Organización
 
-        <i data-lucide="layers"></i>
+            </p>
 
-        <span class="sidebar-text">
-            Áreas
-        </span>
+            {{ item(
+                "users",
+                "Personal",
+                "empleados.index"
+            ) }}
 
-    </a>
+            {{ item(
+                "layers",
+                "Áreas",
+                "organizacion.index",
+                "areas"
+            ) }}
 
-    <a
-        href="{{ url_for('organizacion.index', tipo='puestos') }}"
-        class="sidebar-link
-        {% if request.blueprint == 'organizacion'
-        and request.view_args.get('tipo') == 'puestos' %}
-            active
-        {% endif %}"
-        title="Puestos"
-        aria-label="Puestos"
-    >
+            {{ item(
+                "briefcase-business",
+                "Puestos",
+                "organizacion.index",
+                "puestos"
+            ) }}
 
-        <i data-lucide="briefcase-business"></i>
+        </div>
 
-        <span class="sidebar-text">
-            Puestos
-        </span>
-
-    </a>
-
-</div>
 
         <!-- SEGURIDAD LABORAL -->
 
         <div class="sidebar-group">
 
             <p class="sidebar-group-title">
+
                 Seguridad laboral
+
             </p>
 
-            {{ menu_item(
+            {{ item(
                 "triangle-alert",
                 "Riesgos",
                 "riesgos.index"
-) }}
+            ) }}
 
-            {{ menu_item(
+            {{ item(
                 "siren",
                 "Incidentes",
                 "incidentes.index"
             ) }}
 
-            {{ menu_item(
+            {{ item(
                 "hard-hat",
                 "Equipos de protección",
                 "equipos.index"
             ) }}
 
-            {{ menu_item(
+            {{ item(
                 "clipboard-check",
                 "Inspecciones",
                 "inspecciones.index"
             ) }}
 
-            {{ menu_item(
+            {{ item(
                 "circle-check-big",
                 "Medidas correctivas",
                 "medidas.index"
@@ -198,15 +174,18 @@
 
         </div>
 
+
         <!-- ADMINISTRACIÓN -->
 
         <div class="sidebar-group">
 
             <p class="sidebar-group-title">
+
                 Administración
+
             </p>
 
-            {{ menu_item(
+            {{ item(
                 "chart-no-axes-combined",
                 "Reportes",
                 "reportes.index"
@@ -214,9 +193,10 @@
 
             {% if current_user.es_administrador %}
 
-                {{ menu_item(
+                {{ item(
                     "settings",
-                    "Configuración"
+                    "Configuración",
+                    "configuracion.index"
                 ) }}
 
             {% endif %}
@@ -225,7 +205,8 @@
 
     </nav>
 
-    <!-- Decoración inferior -->
+
+    <!-- DECORACIÓN -->
 
     <div class="sidebar-decoration">
 
@@ -235,29 +216,42 @@
             aria-hidden="true"
         >
 
-            <path d="M0 25 H95 L118 4 H235" />
+            <path d="M0 25 H95 L118 4 H235"/>
 
-            <path d="M0 48 H75 L98 27 H190" />
+            <path d="M0 48 H75 L98 27 H190"/>
 
-            <path d="M0 70 H155" />
+            <path d="M0 70 H155"/>
 
-            <circle cx="235" cy="4" r="3.5" />
+            <circle
+                cx="235"
+                cy="4"
+                r="3.5"
+            />
 
-            <circle cx="190" cy="27" r="3.5" />
+            <circle
+                cx="190"
+                cy="27"
+                r="3.5"
+            />
 
-            <circle cx="155" cy="70" r="3.5" />
+            <circle
+                cx="155"
+                cy="70"
+                r="3.5"
+            />
 
         </svg>
 
     </div>
 
-    <!-- Cierre de sesión -->
+
+    <!-- CIERRE DE SESIÓN -->
 
     <div class="sidebar-footer">
 
         <form
             action="{{ url_for('auth.logout') }}"
-            method="POST"
+            method="post"
         >
 
             <input
@@ -276,7 +270,9 @@
                 <i data-lucide="log-out"></i>
 
                 <span class="sidebar-text">
+
                     Cerrar sesión
+
                 </span>
 
             </button>
