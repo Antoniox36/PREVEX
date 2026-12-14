@@ -1,10 +1,12 @@
 # PREVEX - Registro de progreso
 
+# PREVEX - Registro de progreso
+
 Última actualización: 14 de diciembre de 2026.
 
-Fase actual: 15 - Configuración completada.
+Fase actual: 17 - Ejecutable de Windows generado y probado.
 
-Siguiente fase: 16 - Pruebas integrales.
+Siguiente fase: 18 - Distribución y verificación en equipo externo.
 
 ## Convenciones
 
@@ -536,48 +538,159 @@ Renovación programada para el 14 de junio de 2027.
 
 ## Fase 16. Pruebas integrales
 
-- [ ] Pruebas de todos los módulos.
-- [ ] Integridad referencial.
-- [ ] Validaciones.
-- [ ] Permisos.
-- [ ] Persistencia.
-- [ ] Funcionamiento sin internet.
-- [ ] Resoluciones de pantalla.
-- [ ] Pruebas de exportación.
-- [ ] Eliminación de rutas temporales.
-- [ ] Corrección de errores.
+- [x] Pruebas funcionales de los módulos desarrollados.
+- [x] Comprobación de integridad referencial.
+- [x] Validaciones de formularios.
+- [x] Verificación de permisos de administrador y supervisor.
+- [x] Persistencia de los registros.
+- [x] Funcionamiento sin conexión a internet.
+- [x] Pruebas desde navegación privada.
+- [x] Exportación de reportes PDF.
+- [x] Exportación de reportes Excel.
+- [x] Generación de respaldos SQLite.
+- [x] Verificación de dependencias.
+- [ ] Verificación en diferentes resoluciones de pantalla.
+- [ ] Revisión final de rutas temporales y código de desarrollo.
 
-## Fase 17. Distribución
+### Resultados
 
-- [ ] Configuración de Waitress.
-- [ ] Apertura automática del navegador.
-- [ ] Configuración de PyInstaller.
-- [ ] Inclusión de recursos locales.
-- [ ] Ubicación persistente de SQLite.
-- [ ] Icono del ejecutable.
-- [ ] Generación del ejecutable.
-- [ ] Prueba en Windows.
-- [ ] Prueba en equipo sin Python instalado.
-- [ ] Verificación de persistencia después de reiniciar.
+- 88 pruebas automatizadas superadas.
+- Funcionamiento local comprobado sin conexión a internet.
+- Recursos gráficos y librerías locales disponibles.
+- Persistencia de información comprobada.
+- Acceso diferenciado según el rol del usuario.
+- Compatibilidad de dependencias comprobada mediante pip check.
+
+## Fase 17. Empaquetado para Windows
+
+- [x] Configuración del servidor Waitress.
+- [x] Apertura automática del navegador predeterminado.
+- [x] Selección automática de puerto disponible.
+- [x] Configuración de PyInstaller.
+- [x] Inclusión de plantillas HTML.
+- [x] Inclusión de recursos estáticos.
+- [x] Inclusión de datos de demostración.
+- [x] Ubicación persistente de SQLite.
+- [x] Generación del icono del ejecutable.
+- [x] Ventana de control del servidor.
+- [x] Prevención de ejecuciones simultáneas.
+- [x] Generación del ejecutable PREVEX.exe.
+- [x] Prueba de funcionamiento en Windows.
+- [x] Ejecución independiente de Visual Studio Code.
+- [x] Funcionamiento sin conexión a internet.
+- [x] Persistencia después de cerrar y volver a abrir.
+- [x] Exportación de PDF desde el ejecutable.
+- [x] Exportación de Excel desde el ejecutable.
+- [x] Generación de respaldos desde el ejecutable.
+- [x] Cierre controlado del servidor.
+
+### Archivos incorporados
+
+- escritorio.py
+- compilar.py
+
+### Tecnologías de distribución
+
+- Python 3.12.10.
+- Waitress 3.0.2.
+- PyInstaller 6.22.3.
+- Pillow 13.0.0.
+- Tkinter.
+- SQLite.
+
+### Almacenamiento local
+
+La aplicación utiliza una base de datos independiente
+almacenada en el directorio del usuario de Windows.
+
+`%LOCALAPPDATA%\PREVEX\prevex.db`
+
+Durante la primera ejecución se genera una copia de
+los datos de demostración.
+
+Las siguientes ejecuciones conservan la información
+registrada por el usuario.
+
+### Resultado
+
+Se generó y comprobó el funcionamiento de PREVEX.exe
+en el equipo de desarrollo con Windows.
+
+## Fase 18. Distribución y verificación externa
+
+- [ ] Revisar los datos de demostración incluidos.
+- [ ] Verificar que las credenciales sean exclusivas de prueba.
+- [ ] Generar la suma de comprobación SHA-256.
+- [ ] Preparar la distribución mediante GitHub Releases.
+- [ ] Descargar el ejecutable desde otro equipo.
+- [ ] Probar en una computadora sin Python instalado.
+- [ ] Verificar el funcionamiento sin conexión.
+- [ ] Comprobar la persistencia en el equipo externo.
+- [ ] Comprobar la presentación en otras resoluciones.
+- [ ] Realizar la verificación final.
+
+## Fase 19. Modelo relacional
+
+- [ ] Identificación de las tablas.
+- [ ] Identificación de claves primarias.
+- [ ] Identificación de claves foráneas.
+- [ ] Representación de relaciones.
+- [ ] Representación de cardinalidades.
+- [ ] Elaboración del diagrama relacional.
+- [ ] Verificación contra la base SQLite.
+- [ ] Exportación del modelo definitivo.
+
+## Fase 20. Manual de usuario
+
+- [ ] Portada.
+- [ ] Introducción.
+- [ ] Requisitos de ejecución.
+- [ ] Inicio y cierre del sistema.
+- [ ] Autenticación y roles.
+- [ ] Panel de resumen.
+- [ ] Gestión de personal.
+- [ ] Gestión de áreas y puestos.
+- [ ] Gestión de riesgos.
+- [ ] Accidentes e incidentes.
+- [ ] Equipos de protección personal.
+- [ ] Inspecciones y hallazgos.
+- [ ] Medidas correctivas.
+- [ ] Generación de reportes.
+- [ ] Configuración empresarial.
+- [ ] Administración de usuarios.
+- [ ] Respaldos de información.
+- [ ] Solución de problemas frecuentes.
+- [ ] Incorporación de capturas.
+- [ ] Exportación a PDF.
+
+## Fase 21. Entrega final
+
+- [ ] Revisión final del repositorio.
+- [ ] Actualización del README.md.
+- [ ] Revisión de licencias de terceros.
+- [ ] Verificación de archivos de distribución.
+- [ ] Preparación de los datos de acceso.
+- [ ] Entrega del software.
+- [ ] Entrega del manual de usuario.
+- [ ] Entrega del modelo relacional.
 
 ## Entregables técnicos acordados
 
-- [ ] Software funcional.
-- [ ] Base de datos SQLite.
-- [ ] Datos de demostración.
-- [ ] Interfaces personalizadas.
-- [ ] Reportes previstos.
-- [ ] Ejecutable para Windows.
-- [ ] Verificación de funcionamiento.
+- [x] Software funcional.
+- [x] Base de datos SQLite.
+- [x] Datos de demostración.
+- [x] Interfaces personalizadas.
+- [x] Reportes previstos.
+- [x] Ejecutable para Windows.
+- [x] Verificación en el equipo de desarrollo.
+- [ ] Verificación en equipo externo.
 - [ ] Explicación del uso del sistema.
 - [x] Video de avance.
 
 ## Material técnico complementario
 
-Sujeto al tiempo disponible.
-
 - [ ] Diagrama relacional.
-- [ ] Guía breve de utilización.
+- [ ] Guía de usuario en PDF.
 
 ## Responsabilidades del equipo académico
 
@@ -595,12 +708,13 @@ desarrollo del software, salvo acuerdo adicional.
 ## Entregables acordados con la clienta
 
 - [x] Video de avance del sistema.
-- [ ] Sistema de gestión funcional.
-- [ ] Base de datos con información demostrativa.
+- [x] Sistema de gestión funcional desarrollado.
+- [x] Base de datos con información demostrativa.
 - [ ] Guía de usuario en PDF.
 - [ ] Modelo relacional de la base de datos.
-- [ ] Ejecutable para Windows.
+- [x] Ejecutable para Windows generado.
 - [ ] Verificación final del funcionamiento.
+- [ ] Entrega definitiva.
 
 La guía deberá presentar instrucciones sencillas,
 capturas de las interfaces y ejemplos de utilización.
