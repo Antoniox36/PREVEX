@@ -1,7 +1,15 @@
 from pathlib import Path
 
-from flask import Flask, jsonify, render_template
-from sqlalchemy import text, inspect
+from flask import (
+    Flask,
+    redirect,
+    url_for,
+    flash
+)
+
+from flask_login import current_user
+
+from flask_wtf.csrf import CSRFError
 
 from config import Config
 
@@ -14,7 +22,6 @@ from app.extensions import (
 
 
 def create_app(config_class=Config):
-    """Crea y configura la aplicación PREVEX."""
 
     app = Flask(
         __name__,
@@ -23,34 +30,50 @@ def create_app(config_class=Config):
 
     app.config.from_object(config_class)
 
-    if not app.config.get("SECRET_KEY") or app.config[
-        "SECRET_KEY"
-    ] == "REEMPLAZAR_CON_CLAVE_SEGURA":
+    # ==========================================
+    # VALIDACIÓN DE CONFIGURACIÓN
+    # ==========================================
+
+    if not app.config.get("SECRET_KEY") or (
+        app.config["SECRET_KEY"]
+        == "REEMPLAZAR_CON_CLAVE_SEGURA"
+    ):
 
         raise RuntimeError(
-            "Debe configurar SECRET_KEY en el archivo .env"
+            "Debe configurar SECRET_KEY "
+            "en el archivo .env"
         )
+
+    # ==========================================
+    # DIRECTORIO LOCAL
+    # ==========================================
 
     Path(app.instance_path).mkdir(
         parents=True,
         exist_ok=True
     )
 
-    # Base de datos
+    # ==========================================
+    # BASE DE DATOS
+    # ==========================================
+
     db.init_app(app)
 
-    # Registrar modelos
     from app import models
 
-    # Migraciones
     migrate.init_app(
         app,
         db,
         render_as_batch=True
     )
 
-    # Autenticación
+    # ==========================================
+    # AUTENTICACIÓN
+    # ==========================================
+
     login_manager.init_app(app)
+
+    login_manager.login_view = "auth.login"
 
     login_manager.login_message = (
         "Debe iniciar sesión para acceder al sistema."
@@ -58,81 +81,80 @@ def create_app(config_class=Config):
 
     login_manager.login_message_category = "warning"
 
-    # Seguridad de formularios
+    login_manager.session_protection = "strong"
+
+    # ==========================================
+    # PROTECCIÓN CSRF
+    # ==========================================
+
     csrf.init_app(app)
 
-    # Ruta temporal de comprobación
-    @app.get("/")
-    def inicio():
+    # ==========================================
+    # REGISTRO DE CONTROLADORES
+    # ==========================================
 
-        return jsonify({
-            "sistema": app.config["APP_NAME"],
-            "version": app.config["APP_VERSION"],
-            "estado": "Aplicación iniciada correctamente",
-            "descripcion": app.config["APP_DESCRIPTION"]
-        })
+    from app.controllers import registrar_controladores
 
-    # Diagnóstico temporal
-    @app.get("/diagnostico")
-    def diagnostico():
+    registrar_controladores(app)
 
-        try:
+    # ==========================================
+    # VARIABLES GLOBALES DE LAS PLANTILLAS
+    # ==========================================
 
-            resultado = db.session.execute(
-                text("SELECT 1")
-            ).scalar()
+    @app.context_processor
+    def variables_globales():
 
-            llaves_foraneas = db.session.execute(
-                text("PRAGMA foreign_keys")
-            ).scalar()
+        return {
+            "app_name": app.config["APP_NAME"],
+            "app_version": app.config["APP_VERSION"]
+        }
 
-            version_sqlite = db.session.execute(
-                text("SELECT sqlite_version()")
-            ).scalar()
+    # ==========================================
+    # ERRORES DE FORMULARIOS
+    # ==========================================
 
-            inspector = inspect(db.engine)
+    @app.errorhandler(CSRFError)
+    def manejar_error_csrf(error):
 
-            tablas = [
-                tabla
-                for tabla in inspector.get_table_names()
-                if tabla != "alembic_version"
-            ]
+        flash(
+            "El formulario ha expirado o es inválido. "
+            "Inténtelo nuevamente.",
+            "warning"
+        )
 
-            return jsonify({
-                "sistema": "PREVEX",
-                "conexion": resultado == 1,
-                "motor": "SQLite",
-                "version_sqlite": version_sqlite,
-                "integridad_referencial": (
-                    llaves_foraneas == 1
-                ),
-                "total_tablas": len(tablas),
-                "tablas": tablas
-            })
+        if current_user.is_authenticated:
 
-        except Exception:
-
-            db.session.rollback()
-
-            app.logger.exception(
-                "Error de conexión con SQLite"
+            return redirect(
+                url_for("dashboard.index")
             )
 
-            return jsonify({
-                "conexion": False,
-                "mensaje": (
-                    "Error de conexión con la base de datos"
-                )
-            }), 500
-
-    # Pantalla temporal de validación visual
-    @app.get("/prueba-visual")
-    def prueba_visual():
-
-        from app.services.resumen import resumen
-
-        return render_template(
-            "prueba_visual.html",
-            datos=resumen()
+        return redirect(
+            url_for("auth.login")
         )
+
+    # ==========================================
+    # CABECERAS DE RESPUESTA
+    # ==========================================
+
+    @app.after_request
+    def configurar_respuesta(response):
+
+        response.headers["X-Content-Type-Options"] = (
+            "nosniff"
+        )
+
+        response.headers["X-Frame-Options"] = "DENY"
+
+        response.headers["Referrer-Policy"] = (
+            "same-origin"
+        )
+
+        if response.mimetype == "text/html":
+
+            response.headers["Cache-Control"] = (
+                "no-store"
+            )
+
+        return response
+
     return app

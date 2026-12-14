@@ -389,33 +389,62 @@ por la clienta.
 - app/static/vendor/lucide/lucide.min.js
 - app/static/vendor/chartjs/chart.umd.js
 
-## 14. Rutas temporales actuales
+## 14. Rutas implementadas
 
-- GET /
-- GET /diagnostico
+| Ruta | Método | Función |
+|---|---|---|
+| / | GET | Redirección inicial |
+| /login | GET, POST | Autenticación |
+| /logout | POST | Cierre de sesión |
+| /dashboard | GET | Panel protegido |
 
-Estas rutas se encuentran destinadas a comprobar
-el funcionamiento inicial de Flask y SQLite.
+Las rutas temporales de diagnóstico y prueba visual
+fueron retiradas del acceso público.
 
-La ruta principal será sustituida por el flujo
-de autenticación.
+### Controladores
 
-La ruta de diagnóstico deberá retirarse o restringirse
-antes de la distribución final.
+- auth_controller.py
+- dashboard_controller.py
+
+### Servicios de autenticación
+
+- auth_service.py
+
+### Formularios
+
+- auth_form.py
+
+### Decoradores de autorización
+
+- roles_requeridos()
+- administrador_requerido()
+
+### Configuración de seguridad
+
+- Sesiones con duración de dos horas.
+- Protección CSRF activa.
+- Validez de token CSRF de 7200 segundos.
+- Contraseñas almacenadas mediante hash.
+- Cookies HTTPOnly.
+- Validación de cuentas y roles activos.
 
 ## 15. Pruebas automatizadas
 
 Las pruebas utilizan bases temporales en memoria.
 
-Archivos existentes:
+| Archivo | Pruebas |
+|---|---:|
+| test_fase33.py | 4 |
+| test_fase34.py | 6 |
+| test_fase4.py | 3 |
+| test_auth.py | 9 |
+| test_auth_integracion.py | 9 |
 
-- tests/test_fase33.py
-- tests/test_fase34.py
-- tests/test_fase4.py
+Total de pruebas: 31.
 
-Total actual: 13 pruebas.
+Última ejecución: 31 aprobadas.
 
-Ejecución:
+Comando de ejecución:
 
     python -m unittest discover -s tests -v
 

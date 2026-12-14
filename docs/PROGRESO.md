@@ -2,9 +2,9 @@
 
 Última actualización: 14 de diciembre de 2026.
 
-Fase actual: 5.2.
+Fase actual: 6.3 - Autenticación completada.
 
-Siguiente fase: 5.3 - Sistema de estilos globales.
+Siguiente fase: 7.1 - Estructura principal del Dashboard.
 
 ## Convenciones
 
@@ -156,33 +156,70 @@ con el paso del tiempo.
 - [x] Inter Variable.
 - [x] Configuración de fonts.css.
 - [x] Verificación de rutas y tamaños.
-- [ ] Verificación de carga en navegador.
+- [x] Verificación de carga en navegador.
 - [ ] Incorporación de licencias de terceros.
 
 ## Fase 5.3. Sistema de diseño
 
-- [ ] variables.css
-- [ ] base.css
-- [ ] components.css
-- [ ] animations.css
-- [ ] Estilos adaptables.
-- [ ] Componentes reutilizables.
-- [ ] Inicialización de iconografía.
+## Fase 5.3. Sistema de diseño
+
+- [x] variables.css
+- [x] base.css
+- [x] components.css
+- [x] animations.css
+- [x] Estilos adaptables.
+- [x] Componentes reutilizables.
+- [x] Inicialización de iconografía.
+- [x] Plantilla base de Jinja2.
+- [x] Integración visual con SQLite.
+- [x] Integración de Chart.js.
+- [x] Pantalla temporal de validación visual.
+- [ ] Verificación en diferentes resoluciones.
 
 ## Fase 6. Autenticación
 
-- [ ] Formulario de acceso.
-- [ ] Controlador de autenticación.
-- [ ] Inicio de sesión.
-- [ ] Cierre de sesión.
-- [ ] Validación de credenciales.
-- [ ] Registro de último acceso.
-- [ ] Protección de rutas.
-- [ ] Validación de permisos.
-- [ ] Interfaz aprobada por la clienta.
-- [ ] Mostrar y ocultar contraseña.
-- [ ] Mensajes de error.
-- [ ] Pruebas de autenticación.
+- [x] Formulario de acceso.
+- [x] Controlador de autenticación.
+- [x] Servicio de autenticación.
+- [x] Inicio de sesión.
+- [x] Cierre de sesión.
+- [x] Validación de credenciales.
+- [x] Registro de último acceso.
+- [x] Protección del Dashboard.
+- [x] Decoradores de permisos.
+- [x] Implementación del diseño aprobado.
+- [x] Mostrar y ocultar contraseña.
+- [x] Notificaciones de autenticación.
+- [x] Protección CSRF.
+- [x] Animaciones de entrada.
+- [x] Prevención de envíos múltiples.
+- [x] Persistencia de sesiones.
+- [x] Verificación de usuarios inactivos.
+- [x] Verificación de roles inactivos.
+- [x] Pruebas de autenticación.
+- [x] Pruebas de integración.
+- [ ] Verificación de permisos específicos de cada módulo.
+
+### Correcciones realizadas
+
+- Corrección del tiempo de expiración CSRF a 7200 segundos.
+- Separación de contextos Flask en pruebas de integración.
+- Verificación del cierre de sesión y restricción posterior
+  del acceso al Dashboard.
+
+### Resultados
+
+Pruebas ejecutadas: 31.
+Pruebas aprobadas: 31.
+Pruebas fallidas: 0.
+
+Accesos comprobados:
+
+- Administrador: Elena Reyes.
+- Supervisor: Marco Luna.
+
+El Dashboard implementado en esta fase es provisional.
+Será reemplazado durante la fase 7.
 
 ## Fase 7. Dashboard
 
@@ -305,55 +342,34 @@ con el paso del tiempo.
 - [ ] Prueba en equipo sin Python instalado.
 - [ ] Verificación de persistencia después de reiniciar.
 
-## Material académico pendiente
+## Entregables técnicos acordados
 
-- [ ] Modelo relacional definitivo.
-- [ ] Diccionario de datos.
-- [ ] Capturas del sistema.
-- [ ] Guion de demostración.
-- [ ] Preguntas y respuestas para la defensa.
-- [ ] Tres diapositivas.
-- [ ] Informe según indicaciones.
+- [ ] Software funcional.
+- [ ] Base de datos SQLite.
+- [ ] Datos de demostración.
+- [ ] Interfaces personalizadas.
+- [ ] Reportes previstos.
+- [ ] Ejecutable para Windows.
+- [ ] Verificación de funcionamiento.
+- [ ] Explicación del uso del sistema.
+- [ ] Video de avance.
 
-La elaboración de los materiales académicos dependerá
-del alcance acordado con la clienta.
+## Material técnico complementario
 
----
+Sujeto al tiempo disponible.
 
-## Historial de decisiones importantes
+- [ ] Diagrama relacional.
+- [ ] Guía breve de utilización.
 
-### Identidad empresarial
+## Responsabilidades del equipo académico
 
-El proyecto comenzó utilizando provisionalmente
-Comercial La Esperanza.
+- Entrevista empresarial.
+- Elaboración del informe académico.
+- Justificación.
+- Conclusiones.
+- Preparación de diapositivas.
+- Defensa oral.
+- Presentación y entrega académica.
 
-Después de recibir información de la clienta,
-se actualizó a Tienda y Lácteos Bethel.
-
-### Identidad visual
-
-Se propuso inicialmente una identidad verde esmeralda.
-
-La clienta solicitó anaranjado.
-
-Se conservó PREVEX como nombre del software.
-
-Se desarrolló una propuesta ilustrada de la tienda.
-
-La clienta solicitó sustituirla por una fotografía
-de personas reales.
-
-Se aprobó la propuesta con fotografía integrada
-mediante degradados azul marino.
-
-### Método de desarrollo
-
-- Trabajar por fases.
-- Proporcionar códigos completos.
-- Evitar depender de archivos ZIP.
-- Realizar pruebas antes de avanzar.
-- Registrar cambios mediante commits.
-- Conservar la estética aprobada.
-- Actualizar la documentación interna.
-- Evitar modificaciones incompatibles con
-  funcionalidades anteriores.
+Estos elementos quedan fuera del alcance del
+desarrollo del software, salvo acuerdo adicional.

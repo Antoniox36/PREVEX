@@ -1,0 +1,793 @@
+/* =====================================================
+   PREVEX
+   Inicio de sesión
+   Tienda y Lácteos Bethel
+   ===================================================== */
+
+/* ================= CONTENEDOR ================= */
+
+.login-body {
+    margin: 0;
+    background: #FFFFFF;
+    overflow-x: hidden;
+}
+
+.login-container {
+    display: grid;
+
+    grid-template-columns: 52% 48%;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background: #FFFFFF;
+}
+
+/* ================= PANEL VISUAL ================= */
+
+.login-visual {
+    position: relative;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    overflow: hidden;
+
+    background: #061A33;
+
+    border-radius: 0 32px 32px 0;
+
+    isolation: isolate;
+}
+
+/* ================= FOTOGRAFÍA ================= */
+
+.login-photo {
+    position: absolute;
+
+    top: 23%;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    z-index: 0;
+
+    background-image: url("../img/login_photo.jpg");
+
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 52% center;
+
+    filter:
+        saturate(1.08)
+        contrast(1.05);
+
+    animation: loginPhotoEntrance 1.1s ease-out both;
+}
+
+/* ================= DEGRADADOS ================= */
+
+.login-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 1;
+
+    background:
+
+        linear-gradient(
+            to bottom,
+
+            #061A33 0%,
+            #061A33 19%,
+
+            rgba(6, 26, 51, 0.98) 23%,
+            rgba(6, 26, 51, 0.76) 27%,
+            rgba(6, 26, 51, 0.30) 32%,
+            rgba(6, 26, 51, 0.04) 39%,
+
+            transparent 48%,
+            transparent 78%,
+
+            rgba(6, 26, 51, 0.16) 84%,
+            rgba(6, 26, 51, 0.60) 92%,
+
+            #061A33 100%
+        );
+
+    pointer-events: none;
+}
+
+/* ================= CONTENIDO IZQUIERDO ================= */
+
+.login-visual-content {
+    position: relative;
+
+    z-index: 3;
+
+    padding:
+        clamp(24px, 3.4vh, 45px)
+        clamp(32px, 3.3vw, 65px);
+
+    animation: loginBrandEntrance 650ms ease both;
+}
+
+/* ================= IDENTIDAD PREVEX ================= */
+
+.login-brand {
+    display: flex;
+    align-items: center;
+
+    width: fit-content;
+
+    font-family: var(--font-main);
+    font-weight: 900;
+
+    line-height: 1;
+
+    letter-spacing: -0.045em;
+
+    user-select: none;
+}
+
+.login-brand img {
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.login-brand-light {
+    gap: 12px;
+
+    color: #FFFFFF;
+
+    font-size: clamp(
+        1.7rem,
+        2.8vw,
+        3.25rem
+    );
+}
+
+.login-brand-light img {
+    width: clamp(
+        46px,
+        4.3vw,
+        80px
+    );
+
+    height: auto;
+}
+
+/* ================= ESLOGAN ================= */
+
+.login-slogan {
+    margin:
+        clamp(25px, 3.8vh, 48px)
+        0
+        0;
+
+    color: #FFFFFF;
+
+    font-family: var(--font-main);
+
+    font-size: clamp(
+        2.1rem,
+        min(4.25vw, 7.1vh),
+        5.5rem
+    );
+
+    font-weight: 850;
+
+    letter-spacing: -0.055em;
+    line-height: 1.06;
+
+    text-shadow:
+        0 4px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* ================= CIRCUITOS ================= */
+
+.login-circuit {
+    position: absolute;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    color: #FF850D;
+
+    opacity: 0.96;
+
+    overflow: visible;
+}
+
+.login-circuit path {
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.login-circuit circle {
+    fill: currentColor;
+}
+
+.circuit-top {
+    top: 3%;
+    right: 0;
+
+    width: 35%;
+}
+
+.circuit-bottom {
+    bottom: 1%;
+    left: 0;
+
+    width: 34%;
+}
+
+/* ================= PANEL DERECHO ================= */
+
+.login-panel {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    padding:
+        65px
+        clamp(35px, 5vw, 95px)
+        100px;
+
+    background: #FFFFFF;
+}
+
+.login-content {
+    width: 100%;
+    max-width: 600px;
+}
+
+/* ================= LOGOTIPO PRINCIPAL ================= */
+
+.login-brand-main {
+    justify-content: center;
+
+    margin:
+        0 auto
+        clamp(32px, 5.5vh, 64px);
+
+    gap: clamp(12px, 1vw, 20px);
+
+    color: #07152C;
+
+    font-size: clamp(
+        3rem,
+        5.1vw,
+        5.5rem
+    );
+
+    font-weight: 900;
+    letter-spacing: -0.045em;
+}
+
+.login-brand-main img {
+    width: clamp(
+        75px,
+        7vw,
+        125px
+    );
+
+    height: auto;
+}
+
+/* ================= ENCABEZADO ================= */
+
+.login-heading {
+    margin-bottom: clamp(
+        28px,
+        4vh,
+        48px
+    );
+
+    text-align: center;
+}
+
+.login-heading h2 {
+    margin: 0 0 8px;
+
+    font-size: clamp(
+        2rem,
+        4vw,
+        4.2rem
+    );
+
+    font-weight: 800;
+
+    color: #07152C;
+
+    letter-spacing: -0.055em;
+    line-height: 1.1;
+}
+
+.login-heading p {
+    margin: 0;
+
+    font-size: clamp(
+        1.05rem,
+        1.95vw,
+        2rem
+    );
+
+    font-weight: 550;
+
+    color: #525866;
+
+    line-height: 1.3;
+}
+
+/* ================= FORMULARIO ================= */
+
+.login-form {
+    width: 100%;
+}
+
+.login-field {
+    margin-bottom: clamp(
+        20px,
+        2.8vh,
+        32px
+    );
+}
+
+.login-label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    font-size: clamp(
+        0.95rem,
+        1.4vw,
+        1.45rem
+    );
+
+    font-weight: 700;
+
+    color: #0B162B;
+}
+
+.login-input-wrapper {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+}
+
+.login-input-wrapper > .lucide {
+    position: absolute;
+
+    left: clamp(16px, 1.5vw, 25px);
+
+    width: clamp(21px, 2vw, 31px);
+    height: clamp(21px, 2vw, 31px);
+
+    color: #101828;
+
+    stroke-width: 1.8;
+
+    pointer-events: none;
+
+    transition: color 200ms ease;
+}
+
+.login-input {
+    width: 100%;
+
+    height: clamp(
+        50px,
+        7vh,
+        68px
+    );
+
+    padding:
+        0
+        18px
+        0
+        clamp(52px, 4.8vw, 78px);
+
+    background: #FAFAFB;
+
+    border: 1.5px solid #BEC3CC;
+    border-radius: 13px;
+
+    color: #101828;
+
+    font-family: var(--font-main);
+
+    font-size: clamp(
+        0.95rem,
+        1.35vw,
+        1.4rem
+    );
+
+    font-weight: 450;
+
+    outline: none;
+
+    transition:
+        background-color 200ms ease,
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+}
+
+.login-input::placeholder {
+    color: #626977;
+    opacity: 1;
+}
+
+.login-input:hover {
+    border-color: #929BAB;
+}
+
+.login-input:focus {
+    background: #FFFFFF;
+
+    border-color: #F97316;
+
+    outline: none;
+
+    box-shadow:
+        0 0 0 4px rgba(249, 115, 22, 0.13);
+}
+
+.login-input-wrapper:focus-within > .lucide {
+    color: var(--primary-dark);
+}
+
+.login-input.is-invalid {
+    border-color: var(--danger);
+}
+
+.login-password {
+    padding-right: 60px;
+}
+
+/* ================= MOSTRAR CONTRASEÑA ================= */
+
+.login-toggle-password {
+    position: absolute;
+
+    right: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 10px;
+
+    background: transparent;
+
+    color: #525866;
+
+    cursor: pointer;
+
+    transition:
+        color 200ms ease,
+        background-color 200ms ease;
+}
+
+.login-toggle-password .lucide {
+    width: 25px;
+    height: 25px;
+
+    stroke-width: 1.9;
+}
+
+.login-toggle-password:hover {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+}
+
+/* ================= BOTÓN DE INGRESO ================= */
+
+.login-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    min-height: clamp(
+        55px,
+        7.5vh,
+        76px
+    );
+
+    margin-top: clamp(
+        28px,
+        4.5vh,
+        50px
+    );
+
+    padding: 12px 22px;
+
+    border: none;
+    border-radius: 15px;
+
+    background: linear-gradient(
+        105deg,
+        #CC5000 0%,
+        #BF4400 55%,
+        #C94D00 100%
+    );
+
+    color: #FFFFFF;
+
+    font-family: var(--font-main);
+
+    font-size: clamp(
+        1.1rem,
+        1.85vw,
+        1.9rem
+    );
+
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition:
+        transform 200ms ease,
+        box-shadow 250ms ease,
+        filter 200ms ease;
+}
+
+.login-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 9px 24px rgba(194, 65, 12, 0.25);
+
+    filter: brightness(1.06);
+}
+
+.login-submit:active:not(:disabled) {
+    transform: translateY(0);
+
+    box-shadow:
+        0 3px 10px rgba(194, 65, 12, 0.18);
+}
+
+.login-submit:disabled {
+    cursor: wait;
+    opacity: 0.80;
+}
+
+.login-submit [hidden] {
+    display: none !important;
+}
+
+/* ================= PIE DE PÁGINA ================= */
+
+.login-footer {
+    position: absolute;
+
+    bottom: clamp(
+        20px,
+        4vh,
+        48px
+    );
+
+    left: 0;
+    right: 0;
+
+    color: #626977;
+
+    font-size: clamp(
+        0.8rem,
+        1.2vw,
+        1.2rem
+    );
+
+    font-weight: 500;
+    text-align: center;
+}
+
+/* ================= ANIMACIONES ================= */
+
+@keyframes loginPhotoEntrance {
+
+    from {
+        opacity: 0;
+        transform: scale(1.035);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes loginBrandEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= PORTÁTILES ================= */
+
+@media (max-height: 800px) and (min-width: 901px) {
+
+    .login-panel {
+        padding-top: 36px;
+        padding-bottom: 72px;
+    }
+
+    .login-brand-main {
+        margin-bottom: 28px;
+        font-size: clamp(3rem, 4.6vw, 4.5rem);
+    }
+
+    .login-brand-main img {
+        width: 83px;
+    }
+
+    .login-heading {
+        margin-bottom: 26px;
+    }
+
+    .login-heading h2 {
+        font-size: clamp(2rem, 3.4vw, 3.2rem);
+    }
+
+    .login-heading p {
+        font-size: 1.25rem;
+    }
+
+    .login-field {
+        margin-bottom: 18px;
+    }
+
+    .login-label {
+        font-size: 1rem;
+    }
+
+    .login-input {
+        height: 52px;
+        font-size: 1rem;
+    }
+
+    .login-submit {
+        margin-top: 30px;
+        min-height: 56px;
+        font-size: 1.25rem;
+    }
+
+    .login-footer {
+        bottom: 22px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ================= TABLETS ================= */
+
+@media (max-width: 1050px) {
+
+    .login-container {
+        grid-template-columns: 47% 53%;
+    }
+
+    .login-panel {
+        padding-left: 38px;
+        padding-right: 38px;
+    }
+
+    .login-slogan {
+        font-size: 3.7vw;
+    }
+
+    .login-visual-content {
+        padding-left: 28px;
+        padding-right: 20px;
+    }
+
+    .login-photo {
+        background-position: 58% center;
+    }
+}
+
+/* ================= DISPOSITIVOS PEQUEÑOS ================= */
+
+@media (max-width: 900px) {
+
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .login-visual {
+        display: none;
+    }
+
+    .login-panel {
+        padding: 48px 30px 90px;
+    }
+
+    .login-content {
+        max-width: 470px;
+    }
+
+    .login-brand-main {
+        font-size: 3.7rem;
+        margin-bottom: 40px;
+    }
+
+    .login-brand-main img {
+        width: 83px;
+    }
+
+    .login-heading h2 {
+        font-size: 2.5rem;
+    }
+
+    .login-heading p {
+        font-size: 1.2rem;
+    }
+
+    .login-input {
+        height: 55px;
+        font-size: 1rem;
+    }
+
+    .login-submit {
+        min-height: 58px;
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .login-panel {
+        padding: 36px 22px 80px;
+    }
+
+    .login-brand-main {
+        font-size: 2.7rem;
+        gap: 8px;
+    }
+
+    .login-brand-main img {
+        width: 65px;
+    }
+
+    .login-heading h2 {
+        font-size: 2rem;
+    }
+
+    .login-heading p {
+        font-size: 1.05rem;
+    }
+
+    .login-footer {
+        font-size: 0.8rem;
+    }
+}

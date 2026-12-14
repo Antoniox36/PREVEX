@@ -1,0 +1,278 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Iniciar sesión | PREVEX
+{% endblock %}
+
+{% block styles %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/login.css') }}"
+>
+
+{% endblock %}
+
+{% block body_class %}login-body{% endblock %}
+
+{% block content %}
+
+<main class="login-container">
+
+    <!-- =========================================
+         PANEL IZQUIERDO
+    ========================================== -->
+
+    <section class="login-visual">
+
+        <!-- Fotografía -->
+
+        <div class="login-photo"></div>
+
+        <!-- Degradados -->
+
+        <div class="login-overlay"></div>
+
+        <!-- Circuitos superiores -->
+
+        <svg
+            class="login-circuit circuit-top"
+            viewBox="0 0 300 190"
+            fill="none"
+            aria-hidden="true"
+        >
+
+            <path
+                d="M20 25 H130 L200 95 H300"
+            />
+
+            <path
+                d="M145 116 H258 L300 158"
+            />
+
+            <path
+                d="M240 48 H300"
+            />
+
+            <circle cx="20" cy="25" r="5"/>
+
+            <circle cx="145" cy="116" r="5"/>
+
+            <circle cx="240" cy="48" r="5"/>
+
+        </svg>
+
+        <!-- Circuitos inferiores -->
+
+        <svg
+            class="login-circuit circuit-bottom"
+            viewBox="0 0 300 130"
+            fill="none"
+            aria-hidden="true"
+        >
+
+            <path
+                d="M0 60 H85 L125 100 H230"
+            />
+
+            <path
+                d="M0 100 H55"
+            />
+
+            <circle cx="230" cy="100" r="5"/>
+
+            <circle cx="55" cy="100" r="5"/>
+
+        </svg>
+
+        <!-- Identidad del software -->
+
+        <div class="login-visual-content">
+
+            <div class="login-brand login-brand-light">
+
+                <img
+                    src="{{ url_for('static', filename='img/logo_prevex.png') }}"
+                    alt="Logotipo PREVEX"
+                >
+
+                <span>PREVEX</span>
+
+            </div>
+
+            <h1 class="login-slogan">
+
+                Prevenir hoy,<br>
+                proteger mañana.
+
+            </h1>
+
+        </div>
+
+    </section>
+
+    <!-- =========================================
+         PANEL DERECHO
+    ========================================== -->
+
+    <section class="login-panel">
+
+        <div class="login-content">
+
+            <!-- Logotipo principal -->
+
+            <div class="login-brand login-brand-main px-fade-up">
+
+                <img
+                    src="{{ url_for('static', filename='img/logo_prevex.png') }}"
+                    alt="PREVEX"
+                >
+
+                <span>PREVEX</span>
+
+            </div>
+
+            <!-- Encabezado -->
+
+            <div class="login-heading px-fade-up px-delay-1">
+
+                <h2>Iniciar sesión</h2>
+
+                <p>
+                    {{ empresa.nombre if empresa else
+                    'Tienda y Lácteos Bethel' }}
+                </p>
+
+            </div>
+
+            <!-- Formulario -->
+
+            <form
+                method="POST"
+                action="{{ url_for('auth.login') }}"
+                id="login-form"
+                class="login-form px-fade-up px-delay-2"
+            >
+
+                {{ form.hidden_tag() }}
+
+                <!-- Usuario -->
+
+                <div class="login-field">
+
+                    {{ form.username.label(
+                        class="login-label"
+                    ) }}
+
+                    <div class="login-input-wrapper">
+
+                        <i data-lucide="user"></i>
+
+                        {{ form.username(
+                            class="login-input" +
+                            (" is-invalid" if form.username.errors else ""),
+                            id="username",
+                            required=true,
+                            autofocus=true
+                        ) }}
+
+                    </div>
+
+                    {% for error in form.username.errors %}
+
+                        <span class="px-error">
+                            {{ error }}
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- Contraseña -->
+
+                <div class="login-field">
+
+                    {{ form.password.label(
+                        class="login-label"
+                    ) }}
+
+                    <div class="login-input-wrapper">
+
+                        <i data-lucide="lock"></i>
+
+                        {{ form.password(
+                            class="login-input login-password" +
+                            (" is-invalid" if form.password.errors else ""),
+                            id="password",
+                            required=true
+                        ) }}
+
+                        <button
+                            type="button"
+                            class="login-toggle-password"
+                            id="toggle-password"
+                            aria-label="Mostrar contraseña"
+                            aria-pressed="false"
+                        >
+
+                            <i data-lucide="eye"></i>
+
+                        </button>
+
+                    </div>
+
+                    {% for error in form.password.errors %}
+
+                        <span class="px-error">
+                            {{ error }}
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- Botón de ingreso -->
+
+                <button
+                    type="submit"
+                    class="login-submit"
+                    id="login-submit"
+                >
+
+                    <span id="login-button-text">
+                        Ingresar
+                    </span>
+
+                    <span
+                        class="px-spinner"
+                        id="login-spinner"
+                        hidden
+                    ></span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Pie de página -->
+
+        <footer class="login-footer px-fade-in">
+
+            {{ app_name }} · Versión {{ app_version }}
+
+        </footer>
+
+    </section>
+
+</main>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script
+    src="{{ url_for('static', filename='js/login.js') }}"
+></script>
+
+{% endblock %}

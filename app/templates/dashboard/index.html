@@ -1,0 +1,119 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Dashboard | PREVEX
+{% endblock %}
+
+{% block content %}
+
+<main
+    class="container d-flex align-items-center justify-content-center"
+    style="min-height: 100vh;"
+>
+
+    <section
+        class="px-card px-fade-up text-center"
+        style="width: 100%; max-width: 550px;"
+    >
+
+        <img
+            src="{{ url_for('static', filename='img/logo_prevex.png') }}"
+            alt="PREVEX"
+            width="85"
+            class="mx-auto mb-3"
+        >
+
+        <h1>PREVEX</h1>
+
+        <p class="mb-4">
+
+            {{ empresa.nombre if empresa else
+            'Tienda y Lácteos Bethel' }}
+
+        </p>
+
+        <div class="px-alert px-alert-success mb-4">
+
+            <i data-lucide="circle-check"></i>
+
+            Autenticación realizada correctamente.
+
+        </div>
+
+        <h2 class="mb-3">
+
+            {{ current_user.nombre_visible }}
+
+        </h2>
+
+        <span class="px-badge px-badge-info mb-4">
+
+            {{ current_user.rol.nombre }}
+
+        </span>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-6">
+
+                <div class="px-card">
+
+                    <p class="px-stat-label">
+                        Empleados activos
+                    </p>
+
+                    <p class="px-stat-value">
+                        {{ datos.empleados_activos }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-6">
+
+                <div class="px-card">
+
+                    <p class="px-stat-label">
+                        Riesgos registrados
+                    </p>
+
+                    <p class="px-stat-value">
+                        {{ datos.riesgos_registrados }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <form
+            action="{{ url_for('auth.logout') }}"
+            method="POST"
+        >
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+            <button
+                type="submit"
+                class="px-btn px-btn-primary px-btn-block"
+            >
+
+                <i data-lucide="log-out"></i>
+
+                Cerrar sesión
+
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+{% endblock %}
