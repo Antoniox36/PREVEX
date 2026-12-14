@@ -1,0 +1,47 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.coverage
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Base de datos
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+instance/
+
+# Visual Studio Code
+.vscode/
+
+# PyInstaller
+build/
+dist/
+
+# Archivos temporales
+*.log
+*.tmp
+*.bak
+
+# Sistema operativo
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Archivos generados
+exports/
+backups/
+uploads/
