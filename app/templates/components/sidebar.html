@@ -104,30 +104,58 @@
 
         </div>
 
-        <!-- ORGANIZACIÓN -->
+<!-- ORGANIZACIÓN -->
 
-        <div class="sidebar-group">
+<div class="sidebar-group">
 
-            <p class="sidebar-group-title">
-                Organización
-            </p>
+    <p class="sidebar-group-title">
+        Organización
+    </p>
 
-            {{ menu_item(
-                "users",
-                "Personal"
-            ) }}
+    {{ menu_item(
+        "users",
+        "Personal"
+    ) }}
 
-            {{ menu_item(
-                "layers",
-                "Áreas"
-            ) }}
+    <a
+        href="{{ url_for('organizacion.index', tipo='areas') }}"
+        class="sidebar-link
+        {% if request.blueprint == 'organizacion'
+        and request.view_args.get('tipo') == 'areas' %}
+            active
+        {% endif %}"
+        title="Áreas"
+        aria-label="Áreas"
+    >
 
-            {{ menu_item(
-                "briefcase-business",
-                "Puestos"
-            ) }}
+        <i data-lucide="layers"></i>
 
-        </div>
+        <span class="sidebar-text">
+            Áreas
+        </span>
+
+    </a>
+
+    <a
+        href="{{ url_for('organizacion.index', tipo='puestos') }}"
+        class="sidebar-link
+        {% if request.blueprint == 'organizacion'
+        and request.view_args.get('tipo') == 'puestos' %}
+            active
+        {% endif %}"
+        title="Puestos"
+        aria-label="Puestos"
+    >
+
+        <i data-lucide="briefcase-business"></i>
+
+        <span class="sidebar-text">
+            Puestos
+        </span>
+
+    </a>
+
+</div>
 
         <!-- SEGURIDAD LABORAL -->
 

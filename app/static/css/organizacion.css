@@ -1,0 +1,237 @@
+/* =====================================================
+   PREVEX - Organización empresarial
+   ===================================================== */
+
+.org-filters {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 1fr)
+        auto;
+
+    gap: 18px;
+    align-items: end;
+    margin-top: 22px;
+}
+
+.org-name {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 190px;
+}
+
+.org-name strong {
+    font-weight: 650;
+    color: #0F172A;
+}
+
+.org-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFF1E5;
+    border-radius: 12px;
+    color: #C2410C;
+}
+
+.org-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.org-description {
+    max-width: 360px;
+    min-width: 160px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.org-employees {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #EFF6FF;
+    color: #1D4ED8;
+    padding: 7px 13px;
+    border-radius: 100px;
+    font-size: 0.86rem;
+    font-weight: 650;
+}
+
+.org-employees svg {
+    width: 17px;
+    height: 17px;
+}
+
+.org-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.org-actions form {
+    margin: 0;
+}
+
+.org-state-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.org-state-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.org-disable {
+    color: #B91C1C;
+    background: #FEE2E2;
+}
+
+.org-disable:hover {
+    background: #DC2626;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.org-enable {
+    color: #15803D;
+    background: #DCFCE7;
+}
+
+.org-enable:hover {
+    background: #16A34A;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Formularios */
+
+.org-form-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.5fr)
+        minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.org-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.org-form .risk-form-actions {
+    margin-top: 5px;
+}
+
+/* Información complementaria */
+
+.org-info-card {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.org-info-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    color: #C2410C;
+    background: linear-gradient(
+        135deg,
+        #FFF7ED,
+        #FFEDD5
+    );
+}
+
+.org-info-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.org-info-card h2 {
+    margin: 0;
+    color: #0F172A;
+    font-size: 1.4rem;
+    font-weight: 750;
+}
+
+.org-info-card > p {
+    margin: 0;
+    color: #64748B;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+.org-example {
+    background: #F8FAFC;
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid #E2E8F0;
+}
+
+.org-example strong {
+    color: #0F172A;
+    font-size: 0.94rem;
+}
+
+.org-example ul {
+    padding-left: 20px;
+    margin: 12px 0 0;
+}
+
+.org-example li {
+    margin-bottom: 8px;
+    color: #475569;
+    font-size: 0.9rem;
+}
+
+.org-example li:last-child {
+    margin-bottom: 0;
+}
+
+.org-example li::marker {
+    color: #EA580C;
+}
+
+/* Adaptación de pantalla */
+
+@media (max-width: 1000px) {
+
+    .org-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .org-filters {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .org-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .org-info-card {
+        padding: 20px;
+    }
+}

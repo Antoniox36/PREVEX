@@ -1,0 +1,249 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block page_title %}
+
+{{ "Editar" if registro else "Registrar" }}
+{{ config_modulo.singular }}
+
+{% endblock %}
+
+{% block page_styles %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/dashboard.css') }}"
+>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/riesgos.css') }}"
+>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/organizacion.css') }}"
+>
+
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="risk-page">
+
+    <div class="px-page-header px-fade-up">
+
+        <div>
+
+            <h1 class="px-page-title">
+
+                {{ "Editar" if registro else "Registrar" }}
+
+                {{ config_modulo.singular }}
+
+            </h1>
+
+            <p class="px-page-description">
+
+                Complete la información organizacional
+                de Tienda y Lácteos Bethel.
+
+            </p>
+
+        </div>
+
+        <a
+            href="{{ url_for('organizacion.index', tipo=tipo) }}"
+            class="risk-outline-btn"
+        >
+
+            <i data-lucide="arrow-left"></i>
+
+            Volver
+
+        </a>
+
+    </div>
+
+    <div class="org-form-grid">
+
+        <section class="px-card risk-form-card px-fade-up">
+
+            <div class="risk-section-title">
+
+                <i data-lucide="{{ config_modulo.icono }}"></i>
+
+                <h2>Información general</h2>
+
+            </div>
+
+            <form method="POST" class="org-form">
+
+                {{ form.hidden_tag() }}
+
+                {% if form.errors %}
+
+                    <div class="alert alert-danger">
+
+                        {% for campo, errores in form.errors.items() %}
+
+                            {% for error in errores %}
+
+                                <div>{{ error }}</div>
+
+                            {% endfor %}
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+                <div class="risk-field">
+
+                    {{ form.nombre.label }}
+
+                    {{ form.nombre(
+                        class="risk-input",
+                        maxlength="100",
+                        placeholder="Ingrese el nombre"
+                    ) }}
+
+                </div>
+
+                {% if tipo == 'areas' %}
+
+                    <div class="risk-field">
+
+                        {{ form.ubicacion.label }}
+
+                        {{ form.ubicacion(
+                            class="risk-input",
+                            maxlength="150",
+                            placeholder="Ej. Zona posterior de la tienda"
+                        ) }}
+
+                    </div>
+
+                {% endif %}
+
+                <div class="risk-field">
+
+                    {{ form.descripcion.label }}
+
+                    {{ form.descripcion(
+                        class="risk-input",
+                        rows="5",
+                        maxlength="500",
+                        placeholder="Describa las funciones o características..."
+                    ) }}
+
+                    <small>
+                        Máximo 500 caracteres.
+                    </small>
+
+                </div>
+
+                <div class="risk-form-actions">
+
+                    <a
+                        href="{{ url_for('organizacion.index', tipo=tipo) }}"
+                        class="risk-outline-btn"
+                    >
+
+                        Cancelar
+
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="px-btn px-btn-primary"
+                    >
+
+                        <i data-lucide="save"></i>
+
+                        {{ "Guardar cambios" if registro else "Guardar" }}
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <aside class="px-card org-info-card px-fade-up">
+
+            <div class="org-info-icon">
+
+                <i data-lucide="{{ config_modulo.icono }}"></i>
+
+            </div>
+
+            {% if tipo == 'areas' %}
+
+                <h2>Áreas de trabajo</h2>
+
+                <p>
+                    Permiten organizar a los empleados según
+                    el espacio donde desarrollan sus actividades.
+                </p>
+
+                <div class="org-example">
+
+                    <strong>Ejemplos</strong>
+
+                    <ul>
+
+                        <li>Administración</li>
+                        <li>Bodega</li>
+                        <li>Sala de ventas</li>
+                        <li>Refrigeración y lácteos</li>
+
+                    </ul>
+
+                </div>
+
+            {% else %}
+
+                <h2>Puestos de trabajo</h2>
+
+                <p>
+                    Permiten identificar las responsabilidades
+                    y funciones que desempeña cada empleado.
+                </p>
+
+                <div class="org-example">
+
+                    <strong>Ejemplos</strong>
+
+                    <ul>
+
+                        <li>Cajero</li>
+                        <li>Supervisor</li>
+                        <li>Encargado de bodega</li>
+                        <li>Encargado de lácteos</li>
+
+                    </ul>
+
+                </div>
+
+            {% endif %}
+
+            <div class="risk-help">
+
+                <i data-lucide="info"></i>
+
+                <p>
+                    Los registros con empleados activos
+                    asignados no pueden desactivarse.
+                </p>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -10,6 +10,10 @@ from app.controllers.riesgo_controller import (
     riesgos_bp
 )
 
+from app.controllers.organizacion_controller import (
+    organizacion_bp
+)
+
 
 def registrar_controladores(app):
 
@@ -20,3 +24,5 @@ def registrar_controladores(app):
     app.register_blueprint(dashboard_bp)
 
     app.register_blueprint(riesgos_bp)
+
+    app.register_blueprint(organizacion_bp)

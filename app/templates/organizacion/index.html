@@ -1,0 +1,405 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block page_title %}
+{{ config_modulo.titulo }}
+{% endblock %}
+
+{% block page_styles %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/dashboard.css') }}"
+>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/riesgos.css') }}"
+>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/organizacion.css') }}"
+>
+
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="risk-page">
+
+    <div class="px-page-header px-fade-up">
+
+        <div>
+
+            <h1 class="px-page-title">
+                {{ config_modulo.titulo }}
+            </h1>
+
+            <p class="px-page-description">
+                {{ config_modulo.descripcion }}
+            </p>
+
+        </div>
+
+        {% if current_user.es_administrador %}
+
+            <a
+                href="{{ url_for('organizacion.nuevo', tipo=tipo) }}"
+                class="px-btn px-btn-primary"
+            >
+
+                <i data-lucide="plus"></i>
+
+                Registrar {{ config_modulo.singular }}
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Indicadores -->
+
+    {% set tarjetas = [
+        ('Total de ' ~ tipo, estadisticas.total, config_modulo.icono),
+        ('Activas' if tipo == 'areas' else 'Activos', estadisticas.activos, 'circle-check'),
+        ('Inactivas' if tipo == 'areas' else 'Inactivos', estadisticas.inactivos, 'circle-pause'),
+        ('Empleados activos', estadisticas.empleados, 'users')
+    ] %}
+
+    <section class="dashboard-stats">
+
+        {% for titulo, valor, icono in tarjetas %}
+
+            <article
+                class="px-card px-stat px-card-interactive
+                       px-fade-up px-delay-{{ loop.index }}"
+            >
+
+                <div class="px-stat-icon">
+
+                    <i data-lucide="{{ icono }}"></i>
+
+                </div>
+
+                <div>
+
+                    <p class="px-stat-label">
+                        {{ titulo|replace('areas', 'áreas') }}
+                    </p>
+
+                    <p class="px-stat-value">
+                        {{ valor }}
+                    </p>
+
+                </div>
+
+            </article>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- Filtros -->
+
+    <section class="px-card risk-filter-card px-fade-up">
+
+        <div class="risk-section-title">
+
+            <i data-lucide="sliders-horizontal"></i>
+
+            <h2>Buscar y filtrar</h2>
+
+        </div>
+
+        <form
+            method="GET"
+            class="org-filters"
+        >
+
+            <div class="risk-field">
+
+                <label for="q">
+                    Buscar
+                </label>
+
+                <input
+                    type="search"
+                    class="risk-input"
+                    id="q"
+                    name="q"
+                    value="{{ busqueda }}"
+                    placeholder="Nombre o descripción..."
+                >
+
+            </div>
+
+            <div class="risk-field">
+
+                <label for="estado">
+                    Estado
+                </label>
+
+                <select
+                    class="risk-input"
+                    id="estado"
+                    name="estado"
+                >
+
+                    <option value="">
+                        Todos
+                    </option>
+
+                    <option
+                        value="activo"
+                        {% if estado == 'activo' %}selected{% endif %}
+                    >
+                        Activo
+                    </option>
+
+                    <option
+                        value="inactivo"
+                        {% if estado == 'inactivo' %}selected{% endif %}
+                    >
+                        Inactivo
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="risk-filter-actions">
+
+                <button
+                    type="submit"
+                    class="px-btn px-btn-primary"
+                >
+
+                    <i data-lucide="search"></i>
+
+                    Buscar
+
+                </button>
+
+                <a
+                    href="{{ url_for('organizacion.index', tipo=tipo) }}"
+                    class="risk-outline-btn"
+                    title="Limpiar filtros"
+                    aria-label="Limpiar filtros"
+                >
+
+                    <i data-lucide="rotate-ccw"></i>
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- Registros -->
+
+    <section class="px-card risk-table-card px-fade-up">
+
+        <div class="risk-table-header">
+
+            <div class="risk-section-title">
+
+                <i data-lucide="{{ config_modulo.icono }}"></i>
+
+                <h2>
+                    {{ config_modulo.titulo }}
+                </h2>
+
+            </div>
+
+            <span class="risk-counter">
+
+                {{ registros|length }} resultados
+
+            </span>
+
+        </div>
+
+        {% if registros %}
+
+            <div class="risk-table-wrapper">
+
+                <table class="risk-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Nombre</th>
+
+                            <th>Descripción</th>
+
+                            {% if tipo == 'areas' %}
+
+                                <th>Ubicación</th>
+
+                            {% endif %}
+
+                            <th>Empleados activos</th>
+
+                            <th>Estado</th>
+
+                            {% if current_user.es_administrador %}
+
+                                <th>Acciones</th>
+
+                            {% endif %}
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for registro in registros %}
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="org-name">
+
+                                        <div class="org-icon">
+
+                                            <i data-lucide="{{ config_modulo.icono }}"></i>
+
+                                        </div>
+
+                                        <strong>
+                                            {{ registro.nombre }}
+                                        </strong>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+
+                                    <div class="org-description">
+
+                                        {{ registro.descripcion or 'Sin descripción' }}
+
+                                    </div>
+
+                                </td>
+
+                                {% if tipo == 'areas' %}
+
+                                    <td>
+                                        {{ registro.ubicacion or 'Sin especificar' }}
+                                    </td>
+
+                                {% endif %}
+
+                                <td>
+
+                                    <span class="org-employees">
+
+                                        <i data-lucide="users"></i>
+
+                                        {{ empleados_activos(registro) }}
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <span
+                                        class="risk-status
+                                        {{ 'status-controlled' if registro.activo else 'status-open' }}"
+                                    >
+
+                                        {{ 'Activo' if registro.activo else 'Inactivo' }}
+
+                                    </span>
+
+                                </td>
+
+                                {% if current_user.es_administrador %}
+
+                                    <td>
+
+                                        <div class="org-actions">
+
+                                            <a
+                                                href="{{ url_for('organizacion.editar', tipo=tipo, registro_id=registro.id) }}"
+                                                class="risk-edit-btn"
+                                                title="Editar"
+                                                aria-label="Editar {{ registro.nombre }}"
+                                            >
+
+                                                <i data-lucide="pencil"></i>
+
+                                            </a>
+
+                                            <form
+                                                method="POST"
+                                                action="{{ url_for('organizacion.estado', tipo=tipo, registro_id=registro.id) }}"
+                                                onsubmit="return confirm('¿Desea cambiar el estado de este registro?');"
+                                            >
+
+                                                {% if estado_form.csrf_token is defined %}
+
+                                                    {{ estado_form.csrf_token(id='csrf-' ~ registro.id) }}
+
+                                                {% endif %}
+
+                                                <button
+                                                    type="submit"
+                                                    class="org-state-btn
+                                                    {{ 'org-disable' if registro.activo else 'org-enable' }}"
+                                                    title="{{ 'Desactivar' if registro.activo else 'Activar' }}"
+                                                    aria-label="{{ 'Desactivar' if registro.activo else 'Activar' }} {{ registro.nombre }}"
+                                                >
+
+                                                    <i data-lucide="power"></i>
+
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </td>
+
+                                {% endif %}
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="dashboard-empty">
+
+                <i data-lucide="search-x"></i>
+
+                <h3>Sin resultados</h3>
+
+                <p>
+                    No se encontraron registros.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

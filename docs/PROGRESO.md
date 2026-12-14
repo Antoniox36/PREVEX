@@ -2,9 +2,9 @@
 
 Última actualización: 14 de diciembre de 2026.
 
-FFase actual: 8 - Gestión de riesgos laborales completada.
+Fase actual: 9.1 - Gestión de áreas y puestos completada.
 
-Siguiente fase: 9 - Gestión de personal, áreas y puestos.
+Siguiente fase: 9.2 - Gestión de empleados.
 
 ## Convenciones
 
@@ -323,13 +323,25 @@ Escala interna utilizada para la demostración académica.
 - Persistencia de información en SQLite.
 - Actualización de indicadores.
 
-## Fase 9. Personal, áreas y puestos
+### Fase 9.1. Gestión de áreas y puestos
 
-- [ ] Gestión de empleados.
-- [ ] Gestión de áreas.
-- [ ] Gestión de puestos.
-- [ ] Historial de seguridad laboral.
-- [ ] Activación y desactivación.
+- [x] Registro de áreas.
+- [x] Edición de áreas.
+- [x] Registro de puestos.
+- [x] Edición de puestos.
+- [x] Activación y desactivación.
+- [x] Protección de registros con empleados activos.
+- [x] Validación de nombres duplicados.
+- [x] Búsquedas y filtros.
+- [x] Indicadores organizacionales.
+- [x] Restricciones por rol.
+- [x] Integración con el menú lateral.
+- [x] Verificación visual.
+- [x] 62 pruebas automatizadas superadas.
+
+Pendiente de refinamiento:
+
+- Completar descripciones y ubicaciones demostrativas.
 
 ## Fase 10. Accidentes e incidentes
 
@@ -439,3 +451,19 @@ Sujeto al tiempo disponible.
 
 Estos elementos quedan fuera del alcance del
 desarrollo del software, salvo acuerdo adicional.
+
+## Entregables acordados con la clienta
+
+- [x] Video de avance del sistema.
+- [ ] Sistema de gestión funcional.
+- [ ] Base de datos con información demostrativa.
+- [ ] Guía de usuario en PDF.
+- [ ] Modelo relacional de la base de datos.
+- [ ] Ejecutable para Windows.
+- [ ] Verificación final del funcionamiento.
+
+La guía deberá presentar instrucciones sencillas,
+capturas de las interfaces y ejemplos de utilización.
+
+El modelo relacional deberá representar las tablas,
+claves primarias, claves foráneas y cardinalidades.
