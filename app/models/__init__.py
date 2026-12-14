@@ -1,16 +1,14 @@
-from app.models.empresa import Empresa
-from app.models.rol import Rol
-from app.models.area import Area
-from app.models.puesto import Puesto
-from app.models.empleado import Empleado
-from app.models.usuario import Usuario
-
+from .empresa import Empresa
+from .rol import Rol
+from .area import Area
+from .puesto import Puesto
+from .empleado import Empleado
+from .usuario import Usuario
+from .prevencion import CategoriaRiesgo, Riesgo, Incidente, IncidenteEmpleado
+from .equipos import Equipo, EntregaEquipo
 
 __all__ = [
-    "Empresa",
-    "Rol",
-    "Area",
-    "Puesto",
-    "Empleado",
-    "Usuario"
+    "Empresa", "Rol", "Area", "Puesto", "Empleado", "Usuario",
+    "CategoriaRiesgo", "Riesgo", "Incidente", "IncidenteEmpleado",
+    "Equipo", "EntregaEquipo",
 ]
