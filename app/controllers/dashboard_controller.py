@@ -7,7 +7,8 @@ from flask_login import login_required
 
 from app.extensions import db
 from app.models import Empresa
-from app.services.resumen import resumen
+
+from app.services.dashboard_service import panel
 
 
 dashboard_bp = Blueprint(
@@ -23,7 +24,7 @@ def index():
 
     empresa = db.session.get(Empresa, 1)
 
-    indicadores = resumen()
+    indicadores = panel()
 
     return render_template(
         "dashboard/index.html",

@@ -1,0 +1,93 @@
+{% if datos is defined and datos.avisos is defined %}
+
+    <div class="dropdown">
+
+        <button
+            type="button"
+            class="px-bell"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+            aria-label="Notificaciones ({{ datos.total_avisos }})"
+        >
+
+            <i data-lucide="bell"></i>
+
+            {% if datos.total_avisos > 0 %}
+
+                <span class="px-bell-count">
+                    {{ datos.total_avisos }}
+                </span>
+
+            {% endif %}
+
+        </button>
+
+        <div
+            class="dropdown-menu dropdown-menu-end px-notices"
+        >
+
+            <div class="px-notices-header">
+
+                <strong>
+                    Notificaciones
+                </strong>
+
+                <span>
+                    {{ datos.total_avisos }}
+                </span>
+
+            </div>
+
+            <div class="px-notices-body">
+
+                {% for aviso in datos.avisos %}
+
+                    <div class="px-notice-item">
+
+                        <div
+                            class="px-notice-icon px-notice-{{ aviso.tipo }}"
+                        >
+
+                            <i data-lucide="{{ aviso.icono }}"></i>
+
+                        </div>
+
+                        <div class="px-notice-content">
+
+                            <strong>
+                                {{ aviso.titulo }}
+                            </strong>
+
+                            <p>
+                                {{ aviso.detalle }}
+                            </p>
+
+                            <small>
+                                {{ aviso.informacion }}
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="dashboard-empty">
+
+                        <i data-lucide="circle-check"></i>
+
+                        <p>
+                            Sin alertas pendientes.
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endif %}

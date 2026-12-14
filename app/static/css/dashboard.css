@@ -347,3 +347,316 @@
         align-items: flex-start;
     }
 }
+
+/* =====================================================
+   PREVEX - Analítica visual
+   ===================================================== */
+
+.px-chart {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    margin-top: 20px;
+}
+
+.px-values {
+    margin-top: 18px;
+    font-size: 0.85rem;
+}
+
+.px-values summary {
+    color: #C2410C;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.px-values summary:hover {
+    color: #9A3412;
+}
+
+.px-detail {
+    gap: 12px;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+}
+
+.px-detail small {
+    display: block;
+    margin-top: 5px;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+}
+
+.px-detail .px-badge {
+    white-space: nowrap;
+}
+
+.dashboard-date {
+    color: #2563EB;
+    font-size: 0.87rem;
+    white-space: nowrap;
+}
+
+/* ================= ESTADOS VACÍOS ================= */
+
+.dashboard-empty {
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.dashboard-empty svg {
+    width: 36px;
+    height: 36px;
+    color: #94A3B8;
+}
+
+.dashboard-empty p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* ================= CUMPLIMIENTO ================= */
+
+.px-completion {
+    margin-top: 22px;
+}
+
+.px-completion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.px-completion-header strong {
+    color: #15803D;
+}
+
+.px-completion progress {
+    display: block;
+    width: 100%;
+    height: 10px;
+    border: none;
+    border-radius: 100px;
+    overflow: hidden;
+    background: #E2E8F0;
+    accent-color: #16A34A;
+    appearance: none;
+}
+
+.px-completion progress::-webkit-progress-bar {
+    background: #E2E8F0;
+    border-radius: 100px;
+}
+
+.px-completion progress::-webkit-progress-value {
+    background: linear-gradient(
+        90deg,
+        #16A34A,
+        #22C55E
+    );
+
+    border-radius: 100px;
+}
+
+.px-completion progress::-moz-progress-bar {
+    background: #16A34A;
+    border-radius: 100px;
+}
+
+.px-completion small {
+    display: block;
+    margin-top: 9px;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+/* ================= CAMPANA ================= */
+
+.px-bell {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: none;
+    border-radius: 12px;
+    color: #475569;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+.px-bell svg {
+    width: 23px;
+    height: 23px;
+}
+
+.px-bell:hover,
+.px-bell.show {
+    color: #C2410C;
+    background: #FFF1E5;
+}
+
+.px-bell-count {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #DC2626;
+    color: white;
+    border: 2px solid white;
+    border-radius: 100px;
+    font-size: 0.67rem;
+    font-weight: 700;
+}
+
+/* ================= NOTIFICACIONES ================= */
+
+.dropdown-menu.px-notices {
+    width: min(370px, 90vw);
+    padding: 0;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    overflow: hidden;
+
+    box-shadow:
+        0 15px 40px rgba(15, 23, 42, 0.14);
+}
+
+.px-notices-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.px-notices-header strong {
+    font-size: 1rem;
+    color: #0F172A;
+    font-weight: 750;
+}
+
+.px-notices-header span {
+    padding: 4px 10px;
+    background: #FFEDD5;
+    color: #C2410C;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 0.78rem;
+}
+
+.px-notices-body {
+    max-height: min(420px, 60vh);
+    overflow-y: auto;
+}
+
+.px-notice-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #F1F5F9;
+    transition: background 0.2s ease;
+}
+
+.px-notice-item:last-child {
+    border-bottom: none;
+}
+
+.px-notice-item:hover {
+    background: #F8FAFC;
+}
+
+.px-notice-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.px-notice-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.px-notice-danger {
+    color: #DC2626;
+    background: #FEE2E2;
+}
+
+.px-notice-warning {
+    color: #B45309;
+    background: #FEF3C7;
+}
+
+.px-notice-info {
+    color: #2563EB;
+    background: #DBEAFE;
+}
+
+.px-notice-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.px-notice-content strong {
+    display: block;
+    font-size: 0.88rem;
+    color: #0F172A;
+    font-weight: 700;
+}
+
+.px-notice-content p {
+    margin: 4px 0;
+    color: #475569;
+    font-size: 0.83rem;
+    line-height: 1.5;
+}
+
+.px-notice-content small {
+    font-size: 0.76rem;
+    color: #64748B;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 576px) {
+
+    .px-chart {
+        height: 230px;
+    }
+
+    .px-notice-item {
+        padding: 14px;
+    }
+
+    .px-bell {
+        width: 38px;
+        height: 38px;
+    }
+
+    .px-detail {
+        align-items: flex-start;
+    }
+}

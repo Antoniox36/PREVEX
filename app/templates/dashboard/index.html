@@ -109,6 +109,10 @@ Resumen general
 
     </section>
 
+    <!-- Gráficas y estadísticas -->
+
+    {% include "dashboard/analitica.html" %}
+
     <!-- Contenido secundario -->
 
     <section class="dashboard-grid px-fade-up px-delay-2">
@@ -271,6 +275,40 @@ Resumen general
 
             </div>
 
+            <!-- Barra de cumplimiento -->
+
+            {% if datos.total_medidas > 0 %}
+
+                <div class="px-completion">
+
+                    <div class="px-completion-header">
+
+                        <span>
+                            Cumplimiento de medidas
+                        </span>
+
+                        <strong>
+                            {{ "%g"|format(datos.porcentaje) }}%
+                        </strong>
+
+                    </div>
+
+                    <progress
+                        aria-label="Cumplimiento de medidas"
+                        max="{{ datos.total_medidas }}"
+                        value="{{ datos.cerradas }}"
+                    ></progress>
+
+                    <small>
+                        {{ datos.cerradas }} de
+                        {{ datos.total_medidas }}
+                        medidas cerradas
+                    </small>
+
+                </div>
+
+            {% endif %}
+
         </article>
 
     </section>
@@ -319,5 +357,17 @@ Resumen general
     {% endif %}
 
 </div>
+
+{% endblock %}
+
+{% block page_scripts %}
+
+<script
+    src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"
+></script>
+
+<script
+    src="{{ url_for('static', filename='js/dashboard.js') }}"
+></script>
 
 {% endblock %}
