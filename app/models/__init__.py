@@ -12,3 +12,7 @@ __all__ = [
     "CategoriaRiesgo", "Riesgo", "Incidente", "IncidenteEmpleado",
     "Equipo", "EntregaEquipo",
 ]
+
+from .seguimiento import Inspeccion, Hallazgo, MedidaCorrectiva
+
+__all__ += ["Inspeccion", "Hallazgo", "MedidaCorrectiva"]
