@@ -1,0 +1,440 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block page_title %}
+Gestión de riesgos
+{% endblock %}
+
+{% block page_styles %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/dashboard.css') }}"
+>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/riesgos.css') }}"
+>
+
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="risk-page">
+
+    <div class="px-page-header px-fade-up">
+
+        <div>
+
+            <h1 class="px-page-title">
+                Gestión de riesgos
+            </h1>
+
+            <p class="px-page-description">
+                Identificación, evaluación y seguimiento
+                de riesgos laborales
+            </p>
+
+        </div>
+
+        <a
+            href="{{ url_for('riesgos.nuevo') }}"
+            class="px-btn px-btn-primary"
+        >
+
+            <i data-lucide="plus"></i>
+
+            Registrar riesgo
+
+        </a>
+
+    </div>
+
+    <!-- Indicadores -->
+
+    {% set tarjetas = [
+        ('Riesgos encontrados', estadisticas.total, 'triangle-alert'),
+        ('Riesgos críticos', estadisticas.criticos, 'siren'),
+        ('En seguimiento', estadisticas.seguimiento, 'activity'),
+        ('Controlados', estadisticas.controlados, 'shield-check')
+    ] %}
+
+    <section class="dashboard-stats">
+
+        {% for titulo, valor, icono in tarjetas %}
+
+            <article
+                class="px-card px-stat px-card-interactive
+                       px-fade-up px-delay-{{ loop.index }}"
+            >
+
+                <div class="px-stat-icon">
+
+                    <i data-lucide="{{ icono }}"></i>
+
+                </div>
+
+                <div>
+
+                    <p class="px-stat-label">
+                        {{ titulo }}
+                    </p>
+
+                    <p class="px-stat-value">
+                        {{ valor }}
+                    </p>
+
+                </div>
+
+            </article>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- Buscador y filtros -->
+
+    <section class="px-card risk-filter-card px-fade-up">
+
+        <div class="risk-section-title">
+
+            <i data-lucide="sliders-horizontal"></i>
+
+            <h2>Buscar y filtrar</h2>
+
+        </div>
+
+        <form
+            method="GET"
+            action="{{ url_for('riesgos.index') }}"
+            class="risk-filters"
+        >
+
+            <div class="risk-field">
+
+                <label for="q">Buscar</label>
+
+                <input
+                    type="search"
+                    id="q"
+                    name="q"
+                    class="risk-input"
+                    placeholder="Descripción, área o categoría"
+                    value="{{ busqueda }}"
+                >
+
+            </div>
+
+            <div class="risk-field">
+
+                <label for="area">Área</label>
+
+                <select
+                    id="area"
+                    name="area"
+                    class="risk-input"
+                >
+
+                    <option value="">Todas las áreas</option>
+
+                    {% for area in areas %}
+
+                        <option
+                            value="{{ area.id }}"
+                            {% if area_id == area.id %}selected{% endif %}
+                        >
+                            {{ area.nombre }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="risk-field">
+
+                <label for="categoria">Categoría</label>
+
+                <select
+                    id="categoria"
+                    name="categoria"
+                    class="risk-input"
+                >
+
+                    <option value="">Todas</option>
+
+                    {% for categoria in categorias %}
+
+                        <option
+                            value="{{ categoria.id }}"
+                            {% if categoria_id == categoria.id %}selected{% endif %}
+                        >
+                            {{ categoria.nombre }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="risk-field">
+
+                <label for="nivel">Nivel</label>
+
+                <select
+                    id="nivel"
+                    name="nivel"
+                    class="risk-input"
+                >
+
+                    <option value="">Todos</option>
+
+                    {% for opcion in [
+                        'Bajo',
+                        'Moderado',
+                        'Alto',
+                        'Crítico'
+                    ] %}
+
+                        <option
+                            value="{{ opcion }}"
+                            {% if nivel == opcion %}selected{% endif %}
+                        >
+                            {{ opcion }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="risk-field">
+
+                <label for="estado">Estado</label>
+
+                <select
+                    id="estado"
+                    name="estado"
+                    class="risk-input"
+                >
+
+                    <option value="">Todos</option>
+
+                    {% for opcion in [
+                        'Abierto',
+                        'En seguimiento',
+                        'Controlado'
+                    ] %}
+
+                        <option
+                            value="{{ opcion }}"
+                            {% if estado == opcion %}selected{% endif %}
+                        >
+                            {{ opcion }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="risk-filter-actions">
+
+                <button
+                    type="submit"
+                    class="px-btn px-btn-primary"
+                >
+
+                    <i data-lucide="search"></i>
+
+                    Buscar
+
+                </button>
+
+                <a
+                    href="{{ url_for('riesgos.index') }}"
+                    class="risk-outline-btn"
+                    title="Limpiar filtros"
+                    aria-label="Limpiar filtros"
+                >
+
+                    <i data-lucide="rotate-ccw"></i>
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- Tabla de resultados -->
+
+    <section class="px-card risk-table-card px-fade-up">
+
+        <div class="risk-table-header">
+
+            <div class="risk-section-title">
+
+                <i data-lucide="clipboard-list"></i>
+
+                <h2>Registro de riesgos</h2>
+
+            </div>
+
+            <span class="risk-counter">
+
+                {{ riesgos|length }} resultados
+
+            </span>
+
+        </div>
+
+        {% if riesgos %}
+
+            <div class="risk-table-wrapper">
+
+                <table class="risk-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Riesgo</th>
+                            <th>Área</th>
+                            <th>Categoría</th>
+                            <th>Fecha</th>
+                            <th>Evaluación</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for riesgo in riesgos %}
+
+                            {% set clases = {
+                                'Bajo': 'low',
+                                'Moderado': 'moderate',
+                                'Alto': 'high',
+                                'Crítico': 'critical'
+                            } %}
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="risk-description">
+
+                                        <strong>
+                                            {{ riesgo.descripcion }}
+                                        </strong>
+
+                                        <small>
+                                            R-{{ "%03d"|format(riesgo.id) }}
+                                        </small>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    {{ riesgo.area.nombre }}
+                                </td>
+
+                                <td>
+                                    {{ riesgo.categoria.nombre }}
+                                </td>
+
+                                <td class="risk-nowrap">
+
+                                    {{ riesgo.fecha_identificacion.strftime('%d/%m/%Y') }}
+
+                                </td>
+
+                                <td>
+
+                                    <span
+                                        class="risk-tag risk-{{ clases[riesgo.nivel] }}"
+                                    >
+
+                                        {{ riesgo.nivel }}
+                                        ·
+                                        {{ riesgo.puntaje }}/25
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <span
+                                        class="risk-status
+                                        {% if riesgo.estado == 'Controlado' %}
+                                            status-controlled
+                                        {% elif riesgo.estado == 'En seguimiento' %}
+                                            status-follow
+                                        {% else %}
+                                            status-open
+                                        {% endif %}"
+                                    >
+
+                                        {{ riesgo.estado }}
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <a
+                                        href="{{ url_for('riesgos.editar', riesgo_id=riesgo.id) }}"
+                                        class="risk-edit-btn"
+                                        aria-label="Editar riesgo {{ riesgo.id }}"
+                                        title="Editar riesgo"
+                                    >
+
+                                        <i data-lucide="pencil"></i>
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="dashboard-empty">
+
+                <i data-lucide="search-x"></i>
+
+                <h3>Sin resultados</h3>
+
+                <p>
+                    No se encontraron riesgos con estos criterios.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

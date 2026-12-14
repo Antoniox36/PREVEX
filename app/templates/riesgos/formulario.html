@@ -1,0 +1,375 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block page_title %}
+
+{{ "Editar riesgo" if riesgo else "Registrar riesgo" }}
+
+{% endblock %}
+
+{% block page_styles %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/dashboard.css') }}"
+>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/riesgos.css') }}"
+>
+
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="risk-page">
+
+    <div class="px-page-header px-fade-up">
+
+        <div>
+
+            <h1 class="px-page-title">
+
+                {{ "Editar riesgo" if riesgo else "Registrar riesgo" }}
+
+            </h1>
+
+            <p class="px-page-description">
+                Identificación y valoración del riesgo laboral
+            </p>
+
+        </div>
+
+        <a
+            href="{{ url_for('riesgos.index') }}"
+            class="risk-outline-btn"
+        >
+
+            <i data-lucide="arrow-left"></i>
+
+            Volver
+
+        </a>
+
+    </div>
+
+    <form method="POST" id="risk-form">
+
+        {{ form.hidden_tag() }}
+
+        {% if form.errors %}
+
+            <div class="alert alert-danger">
+
+                <strong>
+                    Revise los siguientes campos.
+                </strong>
+
+                <ul class="mb-0 mt-2">
+
+                    {% for campo, errores in form.errors.items() %}
+
+                        {% for error in errores %}
+
+                            <li>
+                                {{ form[campo].label.text }} — {{ error }}
+                            </li>
+
+                        {% endfor %}
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        {% endif %}
+
+        <div class="risk-form-grid">
+
+            <!-- Información general -->
+
+            <section class="px-card risk-form-card px-fade-up">
+
+                <div class="risk-section-title">
+
+                    <i data-lucide="clipboard-list"></i>
+
+                    <h2>Información general</h2>
+
+                </div>
+
+                <div class="risk-field">
+
+                    {{ form.descripcion.label }}
+
+                    {{ form.descripcion(
+                        class="risk-input",
+                        rows="4",
+                        maxlength="500",
+                        placeholder="Describa la situación de riesgo identificada..."
+                    ) }}
+
+                    <small>
+                        Máximo 500 caracteres.
+                    </small>
+
+                </div>
+
+                <div class="risk-two-columns">
+
+                    <div class="risk-field">
+
+                        {{ form.area_id.label }}
+
+                        {{ form.area_id(class="risk-input") }}
+
+                    </div>
+
+                    <div class="risk-field">
+
+                        {{ form.categoria_id.label }}
+
+                        {{ form.categoria_id(class="risk-input") }}
+
+                    </div>
+
+                </div>
+
+                <div class="risk-two-columns">
+
+                    <div class="risk-field">
+
+                        {{ form.fecha_identificacion.label }}
+
+                        {{ form.fecha_identificacion(
+                            class="risk-input",
+                            max=hoy
+                        ) }}
+
+                    </div>
+
+                    <div class="risk-field">
+
+                        {{ form.estado.label }}
+
+                        {{ form.estado(class="risk-input") }}
+
+                    </div>
+
+                </div>
+
+                <hr class="risk-divider">
+
+                <div class="risk-section-title">
+
+                    <i data-lucide="chart-no-axes-column"></i>
+
+                    <h2>Evaluación del riesgo</h2>
+
+                </div>
+
+                <div class="risk-two-columns">
+
+                    <div class="risk-field">
+
+                        {{ form.probabilidad.label }}
+
+                        {{ form.probabilidad(class="risk-input") }}
+
+                    </div>
+
+                    <div class="risk-field">
+
+                        {{ form.severidad.label }}
+
+                        {{ form.severidad(class="risk-input") }}
+
+                    </div>
+
+                </div>
+
+                <div class="risk-help">
+
+                    <i data-lucide="info"></i>
+
+                    <p>
+                        La puntuación se calcula multiplicando
+                        la probabilidad por la severidad.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- Matriz -->
+
+            <section class="px-card risk-form-card px-fade-up">
+
+                <div class="risk-section-title">
+
+                    <i data-lucide="grid-3x3"></i>
+
+                    <h2>Matriz de riesgos</h2>
+
+                </div>
+
+                <p class="risk-matrix-description">
+
+                    Seleccione una celda o modifique los valores
+                    del formulario para evaluar el riesgo.
+
+                </p>
+
+                <div class="risk-matrix-wrapper">
+
+                    <div class="risk-axis-y">
+                        Probabilidad
+                    </div>
+
+                    <div class="risk-matrix">
+
+                        {% for p in range(5, 0, -1) %}
+
+                            <div class="risk-axis-number">
+                                {{ p }}
+                            </div>
+
+                            {% for s in range(1, 6) %}
+
+                                {% set valor = p * s %}
+
+                                <button
+                                    type="button"
+                                    class="risk-cell
+                                    {% if valor <= 4 %}
+                                        cell-low
+                                    {% elif valor <= 9 %}
+                                        cell-moderate
+                                    {% elif valor <= 15 %}
+                                        cell-high
+                                    {% else %}
+                                        cell-critical
+                                    {% endif %}"
+                                    data-probabilidad="{{ p }}"
+                                    data-severidad="{{ s }}"
+                                    aria-label="Probabilidad {{ p }}, severidad {{ s }}, puntuación {{ valor }}"
+                                    aria-pressed="false"
+                                >
+
+                                    {{ valor }}
+
+                                </button>
+
+                            {% endfor %}
+
+                        {% endfor %}
+
+                        <div></div>
+
+                        {% for s in range(1, 6) %}
+
+                            <div class="risk-axis-number">
+                                {{ s }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                <div class="risk-axis-x">
+                    Severidad
+                </div>
+
+                <div class="risk-legend">
+
+                    <span class="risk-tag risk-low">
+                        Bajo
+                    </span>
+
+                    <span class="risk-tag risk-moderate">
+                        Moderado
+                    </span>
+
+                    <span class="risk-tag risk-high">
+                        Alto
+                    </span>
+
+                    <span class="risk-tag risk-critical">
+                        Crítico
+                    </span>
+
+                </div>
+
+                <div
+                    id="risk-result"
+                    class="risk-result risk-low"
+                    aria-live="polite"
+                >
+
+                    <div>
+
+                        <small>Nivel de riesgo</small>
+
+                        <h3 id="risk-level">
+                            Bajo
+                        </h3>
+
+                    </div>
+
+                    <strong id="risk-score">
+                        1/25
+                    </strong>
+
+                </div>
+
+                <small class="risk-method-note">
+
+                    Escala interna de evaluación utilizada
+                    en la demostración académica.
+
+                </small>
+
+            </section>
+
+        </div>
+
+        <div class="risk-form-actions">
+
+            <a
+                href="{{ url_for('riesgos.index') }}"
+                class="risk-outline-btn"
+            >
+
+                Cancelar
+
+            </a>
+
+            <button
+                type="submit"
+                class="px-btn px-btn-primary"
+            >
+
+                <i data-lucide="save"></i>
+
+                {{ "Guardar cambios" if riesgo else "Guardar riesgo" }}
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
+
+{% block page_scripts %}
+
+<script
+    src="{{ url_for('static', filename='js/riesgos.js') }}"
+></script>
+
+{% endblock %}

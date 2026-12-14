@@ -33,18 +33,16 @@ Resumen general
 
         </div>
 
-        <button
-            type="button"
-            class="px-btn px-btn-primary"
-            disabled
-            title="Disponible al implementar el módulo de riesgos"
-        >
+        <a
+    href="{{ url_for('riesgos.nuevo') }}"
+    class="px-btn px-btn-primary text-decoration-none"
+>
 
-            <i data-lucide="plus"></i>
+    <i data-lucide="plus"></i>
 
-            Registrar riesgo
+    Registrar riesgo
 
-        </button>
+</a>
 
     </div>
 

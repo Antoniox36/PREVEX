@@ -2,7 +2,7 @@
 
     {% if endpoint %}
 
-        {% set activo = request.endpoint == endpoint %}
+        {% set activo = request.blueprint == endpoint.split('.')[0] %}
 
         <a
             href="{{ url_for(endpoint) }}"
@@ -139,8 +139,9 @@
 
             {{ menu_item(
                 "triangle-alert",
-                "Riesgos"
-            ) }}
+                "Riesgos",
+                "riesgos.index"
+) }}
 
             {{ menu_item(
                 "siren",

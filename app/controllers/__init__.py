@@ -1,13 +1,22 @@
-from app.controllers.auth_controller import auth_bp
+from app.controllers.auth_controller import (
+    auth_bp
+)
 
 from app.controllers.dashboard_controller import (
     dashboard_bp
 )
 
+from app.controllers.riesgo_controller import (
+    riesgos_bp
+)
+
 
 def registrar_controladores(app):
+
     """Registra todos los Blueprints de PREVEX."""
 
     app.register_blueprint(auth_bp)
 
     app.register_blueprint(dashboard_bp)
+
+    app.register_blueprint(riesgos_bp)

@@ -2,9 +2,9 @@
 
 Última actualización: 14 de diciembre de 2026.
 
-Fase actual: 7.1 - Estructura principal del Dashboard completada.
+FFase actual: 8 - Gestión de riesgos laborales completada.
 
-Siguiente fase: 7.2 - Servicios estadísticos y consultas administrativas.
+Siguiente fase: 9 - Gestión de personal, áreas y puestos.
 
 ## Convenciones
 
@@ -245,54 +245,83 @@ Será reemplazado durante la fase 7.
 
 ### Fase 7.2. Servicios estadísticos
 
-- [ ] Clasificación estadística de riesgos.
-- [ ] Distribución de riesgos por área.
-- [ ] Distribución de riesgos por nivel.
-- [ ] Consulta de riesgos destacados.
-- [ ] Consulta de próximas inspecciones.
-- [ ] Consulta de medidas vencidas.
-- [ ] Consulta de inventario bajo.
-- [ ] Indicadores de cumplimiento.
-- [ ] Pruebas de servicios estadísticos.
+- [x] Clasificación estadística de riesgos.
+- [x] Distribución de riesgos por área.
+- [x] Distribución de riesgos por nivel.
+- [x] Consulta de riesgos destacados.
+- [x] Consulta de próximas inspecciones.
+- [x] Consulta de medidas vencidas.
+- [x] Consulta de inventario bajo.
+- [x] Indicadores de cumplimiento.
+- [x] Pruebas de servicios estadísticos.
+- [x] Gestión de resultados sin registros.
+- [x] Integración con SQLite.
 
 ### Fase 7.3. Analítica visual
 
-- [ ] Gráficas dinámicas mediante Chart.js.
-- [ ] Sistema de notificaciones.
-- [ ] Contador de alertas.
-- [ ] Riesgos destacados.
-- [ ] Próximas inspecciones.
+- [x] Gráficas dinámicas mediante Chart.js.
+- [x] Gráfica horizontal de riesgos por área.
+- [x] Gráfica de dona por nivel de riesgo.
+- [x] Información emergente interactiva.
+- [x] Visualización alternativa de cifras.
+- [x] Sistema de notificaciones.
+- [x] Contador dinámico de alertas.
+- [x] Alertas de medidas vencidas.
+- [x] Alertas de existencias bajas.
+- [x] Alertas de próximas inspecciones.
+- [x] Riesgos destacados.
+- [x] Próximas inspecciones.
+- [x] Barra de cumplimiento de medidas.
+- [x] Integración con la identidad visual de PREVEX.
 
-### Fase 7.4. Integración y ajustes
+#### Verificación
 
-- [ ] Navegación mediante tarjetas.
-- [ ] Accesos rápidos.
-- [ ] Verificación en diferentes resoluciones.
-- [ ] Pruebas de navegación.
-- [ ] Ajustes visuales finales.
+- 38 pruebas automatizadas superadas.
+- Verificación visual del dashboard.
+- Verificación de gráficas interactivas.
+- Verificación del centro de notificaciones.
+- Verificación de indicadores administrativos.
 
-## Fase 8. Gestión de riesgos
+## Fase 8. Gestión de riesgos laborales
 
-- [ ] Listado.
-- [ ] Registro.
-- [ ] Edición.
-- [ ] Clasificación automática.
-- [ ] Categorías.
-- [ ] Filtros.
-- [ ] Búsquedas.
-- [ ] Seguimiento.
-- [ ] Actualización del Dashboard.
+- [x] Listado de riesgos.
+- [x] Registro de riesgos.
+- [x] Edición de riesgos.
+- [x] Clasificación automática.
+- [x] Selección de categorías.
+- [x] Asociación de riesgos con áreas de trabajo.
+- [x] Filtros por área, categoría, nivel y estado.
+- [x] Búsqueda por descripción.
+- [x] Seguimiento de estados.
+- [x] Matriz interactiva de riesgos 5 × 5.
+- [x] Evaluación de probabilidad y severidad.
+- [x] Validación de fechas y formularios.
+- [x] Protección CSRF.
+- [x] Control de acceso por roles.
+- [x] Notificaciones de registro y actualización.
+- [x] Integración con el Dashboard.
+- [x] Pruebas automatizadas.
 
-## Punto de demostración para la clienta
+### Escala de evaluación
 
-- [ ] Preparar datos para el video.
-- [ ] Mostrar inicio de sesión.
-- [ ] Mostrar Dashboard.
-- [ ] Mostrar navegación.
-- [ ] Registrar un riesgo.
-- [ ] Comprobar actualización de estadísticas.
-- [ ] Preparar video de aproximadamente un minuto.
-- [ ] Compartir avance con la clienta.
+| Puntuación | Clasificación |
+|------------|---------------|
+| 1 a 4 | Bajo |
+| 5 a 9 | Moderado |
+| 10 a 15 | Alto |
+| 16 a 25 | Crítico |
+
+Puntuación = Probabilidad × Severidad.
+
+Escala interna utilizada para la demostración académica.
+
+### Verificación
+
+- 50 pruebas automatizadas superadas.
+- Registro de riesgo R-007.
+- Evaluación interactiva de la matriz.
+- Persistencia de información en SQLite.
+- Actualización de indicadores.
 
 ## Fase 9. Personal, áreas y puestos
 
