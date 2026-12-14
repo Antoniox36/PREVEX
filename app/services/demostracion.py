@@ -106,12 +106,12 @@ def _insertar(admin, supervisor, hoy):
     empresa = guardar(
         Empresa(
             id=1,
-            nombre="Comercial La Esperanza",
+            nombre="Tienda y Lácteos Bethel",
             municipio="San Miguel Centro",
             departamento="San Miguel",
             actividad_economica=(
-                "Venta minorista de productos "
-                "de consumo diario"
+                "Comercialización de productos de consumo "
+                "diario, lácteos y derivados"
             )
         )
     )
@@ -126,7 +126,8 @@ def _insertar(admin, supervisor, hoy):
         "Sala de ventas",
         "Bodega",
         "Recepción de mercadería",
-        "Limpieza y mantenimiento"
+        "Limpieza y mantenimiento",
+        "Refrigeración y lácteos",
     ]
 
     areas = [
@@ -150,7 +151,8 @@ def _insertar(admin, supervisor, hoy):
         "Vendedor",
         "Bodeguero",
         "Auxiliar de recepción",
-        "Auxiliar de limpieza"
+        "Auxiliar de limpieza",
+        "Encargado de lácteos",
     ]
 
     puestos = [
@@ -176,7 +178,7 @@ def _insertar(admin, supervisor, hoy):
         ("José Lara", 2, 3),
         ("Rosa Gil", 2, 3),
         ("Hugo León", 2, 3),
-        ("Clara Sol", 2, 3),
+        ("Clara Sol", 6, 7),
         ("Luis Paz", 3, 4),
         ("Sara Vega", 3, 4),
         ("Joel Ramos", 3, 4),
@@ -185,6 +187,17 @@ def _insertar(admin, supervisor, hoy):
         ("Julia Soto", 5, 6)
     ]
 
+    # Validar estructura empresarial de demostración
+    if len(areas) != 7:
+        raise ValueError(
+            f"Se esperaban 7 áreas y se encontraron {len(areas)}."
+        )
+
+    if len(puestos) != 8:
+        raise ValueError(
+            f"Se esperaban 8 puestos y se encontraron {len(puestos)}."
+        )
+        
     empleados = []
 
     for i, (nombre, area, puesto) in enumerate(

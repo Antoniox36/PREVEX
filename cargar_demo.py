@@ -69,7 +69,7 @@ if __name__ == "__main__":
 
                 print("=" * 55)
                 print("Datos ficticios cargados correctamente.")
-                print("Empresa: Comercial La Esperanza")
+                print("Empresa: Tienda y Lácteos Bethel")
                 print("Empleados: 15")
                 print("Usuarios: 2")
                 print("=" * 55)
