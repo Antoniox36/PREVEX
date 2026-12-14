@@ -5,6 +5,7 @@ from flask_wtf import FlaskForm
 from wtforms import (
     TextAreaField,
     SelectField,
+    SelectChoice,
     DateField,
     SubmitField
 )
@@ -71,13 +72,15 @@ class RiesgoForm(FlaskForm):
         coerce=int,
         default=1,
         choices=[
-            (1, "1 - Muy baja"),
-            (2, "2 - Baja"),
-            (3, "3 - Media"),
-            (4, "4 - Alta"),
-            (5, "5 - Muy alta")
+            SelectChoice("1", "1 - Muy baja"),
+            SelectChoice("2", "2 - Baja"),
+            SelectChoice("3", "3 - Media"),
+            SelectChoice("4", "4 - Alta"),
+            SelectChoice("5", "5 - Muy alta")
         ],
-        validators=[InputRequired()]
+        validators=[
+            InputRequired()
+        ]
     )
 
     severidad = SelectField(
@@ -85,27 +88,42 @@ class RiesgoForm(FlaskForm):
         coerce=int,
         default=1,
         choices=[
-            (1, "1 - Insignificante"),
-            (2, "2 - Menor"),
-            (3, "3 - Moderada"),
-            (4, "4 - Grave"),
-            (5, "5 - Muy grave")
+            SelectChoice("1", "1 - Insignificante"),
+            SelectChoice("2", "2 - Menor"),
+            SelectChoice("3", "3 - Moderada"),
+            SelectChoice("4", "4 - Grave"),
+            SelectChoice("5", "5 - Muy grave")
         ],
-        validators=[InputRequired()]
+        validators=[
+            InputRequired()
+        ]
     )
 
     estado = SelectField(
         "Estado",
         choices=[
-            ("Abierto", "Abierto"),
-            ("En seguimiento", "En seguimiento"),
-            ("Controlado", "Controlado")
+            SelectChoice(
+                "Abierto",
+                "Abierto"
+            ),
+            SelectChoice(
+                "En seguimiento",
+                "En seguimiento"
+            ),
+            SelectChoice(
+                "Controlado",
+                "Controlado"
+            )
         ],
         default="Abierto",
-        validators=[InputRequired()]
+        validators=[
+            InputRequired()
+        ]
     )
 
-    submit = SubmitField("Guardar riesgo")
+    submit = SubmitField(
+        "Guardar riesgo"
+    )
 
     def validate_fecha_identificacion(self, campo):
 

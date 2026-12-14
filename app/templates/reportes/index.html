@@ -1,0 +1,193 @@
+{% extends "layouts/dashboard.html" %}
+
+
+{% block page_title %}
+Reportes
+{% endblock %}
+
+
+{% block page_styles %}
+
+{% for hoja in [
+    'dashboard',
+    'riesgos',
+    'reportes'
+] %}
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/' ~ hoja ~ '.css') }}"
+    >
+
+{% endfor %}
+
+{% endblock %}
+
+
+{% block page_scripts %}
+
+<script
+    defer
+    src="{{ url_for('static', filename='js/reportes.js') }}"
+></script>
+
+{% endblock %}
+
+
+{% block dashboard_content %}
+
+<div class="risk-page">
+
+    <header class="px-page-header">
+
+        <div>
+
+            <h1 class="px-page-title">
+
+                Reportes
+
+            </h1>
+
+            <p class="px-page-description">
+
+                {{ empresa.nombre }}
+
+                · Seguridad laboral
+
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <div class="rep-grid">
+
+
+        <!-- FORMULARIO -->
+
+        <form
+            method="post"
+            class="px-card risk-form-card"
+            id="reportes"
+        >
+
+            {{ f.hidden_tag() }}
+
+
+            <h2 class="px-card-title">
+
+                Preparar reporte
+
+            </h2>
+
+
+            {% for c in [
+                f.tipo,
+                f.area,
+                f.desde,
+                f.hasta
+            ] %}
+
+                <div class="risk-field">
+
+                    {{ c.label }}
+
+                    {{ c(class="risk-input") }}
+
+                </div>
+
+            {% endfor %}
+
+
+            {% for errores in f.errors.values() %}
+
+                <div
+                    role="alert"
+                    class="text-danger"
+                >
+
+                    {{ errores|join(' ') }}
+
+                </div>
+
+            {% endfor %}
+
+
+            <div class="rep-acciones">
+
+                <button
+                    type="submit"
+                    class="px-btn px-btn-primary"
+                    name="formato"
+                    value="pdf"
+                >
+
+                    Descargar PDF
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="risk-outline-btn"
+                    name="formato"
+                    value="xlsx"
+                >
+
+                    Descargar Excel
+
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- INFORMACIÓN -->
+
+        <aside class="px-card risk-form-card">
+
+            <h2 class="px-card-title">
+
+                Alcance del reporte
+
+            </h2>
+
+
+            <p
+                id="alcance"
+                aria-live="polite"
+            >
+
+                Las fechas son opcionales
+                e incluyen ambos días.
+
+            </p>
+
+
+            <div class="risk-help">
+
+                El PDF está preparado para imprimir.
+
+                Excel permite filtrar y ordenar
+                los registros.
+
+            </div>
+
+
+            <small>
+
+                Generado por
+
+                {{ current_user.nombre_visible }}
+
+            </small>
+
+        </aside>
+
+    </div>
+
+</div>
+
+{% endblock %}

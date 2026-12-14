@@ -34,6 +34,10 @@ from app.controllers.medida_controller import (
     medidas_bp
 )
 
+from app.controllers.reporte_controller import (
+    reportes_bp
+)
+
 
 def registrar_controladores(app):
 
@@ -56,3 +60,5 @@ def registrar_controladores(app):
     app.register_blueprint(inspecciones_bp)
 
     app.register_blueprint(medidas_bp)
+    
+    app.register_blueprint(reportes_bp)

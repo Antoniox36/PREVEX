@@ -1,0 +1,66 @@
+/* ==========================================
+   PREVEX
+   CENTRO DE REPORTES
+========================================== */
+
+.rep-grid {
+
+    display: grid;
+
+    grid-template-columns: 3fr 2fr;
+
+    gap: 22px;
+
+    align-items: start;
+
+}
+
+
+.rep-grid > * {
+
+    min-width: 0;
+
+}
+
+
+/* ==========================================
+   ACCIONES
+========================================== */
+
+.rep-acciones {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+}
+
+
+/* ==========================================
+   CAMPOS DESHABILITADOS
+========================================== */
+
+.rep-grid .risk-input:disabled {
+
+    background: #f1f5f9;
+
+    color: #64748b;
+
+}
+
+
+/* ==========================================
+   DISEÑO RESPONSIVO
+========================================== */
+
+@media (max-width: 900px) {
+
+    .rep-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}

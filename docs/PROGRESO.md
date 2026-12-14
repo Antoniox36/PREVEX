@@ -2,9 +2,9 @@
 
 Última actualización: 14 de diciembre de 2026.
 
-Fase actual: 11 - Equipos de protección personal completada.
+Fase actual: 14 - Reportes y estad?sticas completada.
 
-Siguiente fase: 12 y 13 - Inspecciones, hallazgos y medidas correctivas.
+Siguiente fase: 15 - Configuraci?n.
 
 ## Convenciones
 
@@ -473,14 +473,35 @@ Renovación programada para el 14 de junio de 2027.
 - [x] Pruebas automatizadas implementadas.
 - [x] Validación manual del flujo principal.
 
-## Fase 14. Reportes y estadísticas
+## Fase 14. Reportes y estad?sticas
 
-- [ ] Reportes PDF.
-- [ ] Exportación Excel.
-- [ ] Filtros.
-- [ ] Estadísticas administrativas.
-- [ ] Indicadores por área.
-- [ ] Identidad empresarial en documentos.
+- [x] Centro de reportes.
+- [x] Exportaci?n de documentos PDF.
+- [x] Exportaci?n de archivos Excel.
+- [x] Resumen general de seguridad laboral.
+- [x] Directorio de personal.
+- [x] Matriz de riesgos laborales.
+- [x] Reporte de accidentes e incidentes.
+- [x] Reporte de inventario de protecci?n.
+- [x] Reporte de entregas de equipos.
+- [x] Reporte de inspecciones y hallazgos.
+- [x] Reporte de medidas correctivas.
+- [x] Filtros por ?rea de trabajo.
+- [x] Filtros por per?odo.
+- [x] Validaci?n de fechas.
+- [x] Estad?sticas administrativas.
+- [x] Indicadores por ?rea.
+- [x] Identidad empresarial en documentos.
+- [x] Identificaci?n del usuario generador.
+- [x] Numeraci?n autom?tica de p?ginas.
+- [x] Encabezados repetidos en documentos PDF.
+- [x] Filtros autom?ticos en Excel.
+- [x] Formato de fechas en Excel.
+- [x] Protecci?n de textos frente a f?rmulas.
+- [x] Correcci?n de advertencias de WTForms.
+- [x] Ajuste de columnas en documentos PDF.
+- [x] Pruebas automatizadas de exportaci?n.
+- [x] Validaci?n manual de reportes.
 
 ## Fase 15. Configuración
 
