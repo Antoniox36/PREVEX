@@ -1,119 +1,323 @@
-{% extends "layouts/base.html" %}
+{% extends "layouts/dashboard.html" %}
 
-{% block title %}
-Dashboard | PREVEX
+{% block page_title %}
+Resumen general
 {% endblock %}
 
-{% block content %}
+{% block page_styles %}
 
-<main
-    class="container d-flex align-items-center justify-content-center"
-    style="min-height: 100vh;"
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/dashboard.css') }}"
 >
 
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="dashboard-home">
+
+    <!-- Encabezado -->
+
+    <div class="px-page-header px-fade-up">
+
+        <div>
+
+            <h1 class="px-page-title">
+                Resumen general
+            </h1>
+
+            <p class="px-page-description">
+                Seguridad y prevención de riesgos laborales
+            </p>
+
+        </div>
+
+        <button
+            type="button"
+            class="px-btn px-btn-primary"
+            disabled
+            title="Disponible al implementar el módulo de riesgos"
+        >
+
+            <i data-lucide="plus"></i>
+
+            Registrar riesgo
+
+        </button>
+
+    </div>
+
+    <!-- Indicadores principales -->
+
+    {% set indicadores = [
+        {
+            'titulo': 'Empleados activos',
+            'valor': datos.empleados_activos,
+            'icono': 'users'
+        },
+        {
+            'titulo': 'Riesgos registrados',
+            'valor': datos.riesgos_registrados,
+            'icono': 'triangle-alert'
+        },
+        {
+            'titulo': 'Accidentes e incidentes',
+            'valor': datos.eventos_registrados,
+            'icono': 'siren'
+        },
+        {
+            'titulo': 'Medidas pendientes',
+            'valor': datos.medidas_pendientes,
+            'icono': 'clipboard-check'
+        }
+    ] %}
+
     <section
-        class="px-card px-fade-up text-center"
-        style="width: 100%; max-width: 550px;"
+        class="dashboard-stats"
+        aria-label="Indicadores principales"
     >
 
-        <img
-            src="{{ url_for('static', filename='img/logo_prevex.png') }}"
-            alt="PREVEX"
-            width="85"
-            class="mx-auto mb-3"
-        >
+        {% for indicador in indicadores %}
 
-        <h1>PREVEX</h1>
+            <article
+                class="px-card px-stat px-card-interactive
+                       px-fade-up px-delay-{{ loop.index }}"
+            >
 
-        <p class="mb-4">
+                <div class="px-stat-icon">
 
-            {{ empresa.nombre if empresa else
-            'Tienda y Lácteos Bethel' }}
+                    <i data-lucide="{{ indicador.icono }}"></i>
 
-        </p>
+                </div>
 
-        <div class="px-alert px-alert-success mb-4">
-
-            <i data-lucide="circle-check"></i>
-
-            Autenticación realizada correctamente.
-
-        </div>
-
-        <h2 class="mb-3">
-
-            {{ current_user.nombre_visible }}
-
-        </h2>
-
-        <span class="px-badge px-badge-info mb-4">
-
-            {{ current_user.rol.nombre }}
-
-        </span>
-
-        <div class="row g-3 mb-4">
-
-            <div class="col-6">
-
-                <div class="px-card">
+                <div>
 
                     <p class="px-stat-label">
-                        Empleados activos
+                        {{ indicador.titulo }}
                     </p>
 
                     <p class="px-stat-value">
-                        {{ datos.empleados_activos }}
+                        {{ indicador.valor }}
                     </p>
 
                 </div>
 
-            </div>
+            </article>
 
-            <div class="col-6">
-
-                <div class="px-card">
-
-                    <p class="px-stat-label">
-                        Riesgos registrados
-                    </p>
-
-                    <p class="px-stat-value">
-                        {{ datos.riesgos_registrados }}
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <form
-            action="{{ url_for('auth.logout') }}"
-            method="POST"
-        >
-
-            <input
-                type="hidden"
-                name="csrf_token"
-                value="{{ csrf_token() }}"
-            >
-
-            <button
-                type="submit"
-                class="px-btn px-btn-primary px-btn-block"
-            >
-
-                <i data-lucide="log-out"></i>
-
-                Cerrar sesión
-
-            </button>
-
-        </form>
+        {% endfor %}
 
     </section>
 
-</main>
+    <!-- Contenido secundario -->
+
+    <section class="dashboard-grid px-fade-up px-delay-2">
+
+        <!-- Seguimiento general -->
+
+        <article class="px-card">
+
+            <div class="px-card-header">
+
+                <h2 class="px-card-title">
+                    Seguimiento general
+                </h2>
+
+                <i
+                    data-lucide="activity"
+                    class="dashboard-section-icon"
+                ></i>
+
+            </div>
+
+            <div class="dashboard-list">
+
+                <div class="dashboard-list-item">
+
+                    <div class="dashboard-list-label">
+
+                        <i
+                            data-lucide="calendar-clock"
+                            class="dashboard-icon-blue"
+                        ></i>
+
+                        Inspecciones programadas
+
+                    </div>
+
+                    <strong>
+                        {{ datos.inspecciones_programadas }}
+                    </strong>
+
+                </div>
+
+                <div class="dashboard-list-item">
+
+                    <div class="dashboard-list-label">
+
+                        <i
+                            data-lucide="package"
+                            class="dashboard-icon-orange"
+                        ></i>
+
+                        Equipos con existencias bajas
+
+                    </div>
+
+                    <strong>
+                        {{ datos.equipos_bajo_minimo }}
+                    </strong>
+
+                </div>
+
+                <div class="dashboard-list-item">
+
+                    <div class="dashboard-list-label">
+
+                        <i
+                            data-lucide="clock-alert"
+                            class="dashboard-icon-red"
+                        ></i>
+
+                        Medidas vencidas
+
+                    </div>
+
+                    <strong>
+                        {{ datos.vencidas_sin_cerrar }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- Medidas correctivas -->
+
+        <article class="px-card">
+
+            <div class="px-card-header">
+
+                <h2 class="px-card-title">
+                    Medidas correctivas
+                </h2>
+
+                <i
+                    data-lucide="clipboard-list"
+                    class="dashboard-section-icon"
+                ></i>
+
+            </div>
+
+            <div class="dashboard-list">
+
+                <div class="dashboard-list-item">
+
+                    <div class="dashboard-list-label">
+
+                        <i
+                            data-lucide="hourglass"
+                            class="dashboard-icon-orange"
+                        ></i>
+
+                        Pendientes
+
+                    </div>
+
+                    <strong>
+                        {{ datos.medidas_pendientes }}
+                    </strong>
+
+                </div>
+
+                <div class="dashboard-list-item">
+
+                    <div class="dashboard-list-label">
+
+                        <i
+                            data-lucide="search"
+                            class="dashboard-icon-blue"
+                        ></i>
+
+                        Por verificar
+
+                    </div>
+
+                    <strong>
+                        {{ datos.por_verificar }}
+                    </strong>
+
+                </div>
+
+                <div class="dashboard-list-item">
+
+                    <div class="dashboard-list-label">
+
+                        <i
+                            data-lucide="circle-check"
+                            class="dashboard-icon-green"
+                        ></i>
+
+                        Cerradas
+
+                    </div>
+
+                    <strong>
+                        {{ datos.cerradas }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </section>
+
+    <!-- Alerta de vencimientos -->
+
+    {% if datos.vencidas_sin_cerrar > 0 %}
+
+        <section
+            class="dashboard-alert px-fade-up px-delay-3"
+        >
+
+            <div class="dashboard-alert-content">
+
+                <i data-lucide="triangle-alert"></i>
+
+                <div>
+
+                    <strong>
+
+                        {{ datos.vencidas_sin_cerrar }}
+
+                        {% if datos.vencidas_sin_cerrar == 1 %}
+
+                            medida vencida sin cerrar
+
+                        {% else %}
+
+                            medidas vencidas sin cerrar
+
+                        {% endif %}
+
+                    </strong>
+
+                    <p>
+                        Hay acciones correctivas que requieren
+                        seguimiento.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+</div>
 
 {% endblock %}

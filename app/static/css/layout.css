@@ -1,0 +1,447 @@
+/* =====================================================
+   PREVEX - Estructura principal
+   ===================================================== */
+
+.dashboard-body {
+    margin: 0;
+    background: #F1F5F9;
+    overflow-x: hidden;
+}
+
+.app-layout {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    --current-sidebar-width: var(--sidebar-width);
+}
+
+.app-layout.sidebar-collapsed {
+    --current-sidebar-width: var(--sidebar-collapsed);
+}
+
+/* ================= CONTENEDOR PRINCIPAL ================= */
+
+.app-main {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    min-width: 0;
+
+    margin-left: var(--current-sidebar-width);
+
+    transition: margin-left 280ms ease;
+}
+
+.app-content {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: var(--content-padding);
+}
+
+/* ================= BARRA SUPERIOR ================= */
+
+.app-navbar {
+    position: sticky;
+
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    min-height: var(--navbar-height);
+
+    padding: 0 28px;
+
+    background: #FFFFFF;
+
+    border-bottom: 1px solid var(--border);
+
+    box-shadow:
+        0 2px 8px rgba(15, 23, 42, 0.035);
+}
+
+.navbar-left,
+.navbar-right {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    min-width: 0;
+}
+
+.navbar-right {
+    flex-shrink: 0;
+}
+
+.navbar-divider {
+    width: 1px;
+    height: 32px;
+
+    background: var(--border);
+
+    flex-shrink: 0;
+}
+
+.navbar-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 11px;
+
+    background: transparent;
+
+    color: var(--text-secondary);
+
+    transition:
+        color 180ms ease,
+        background-color 180ms ease;
+}
+
+.navbar-menu-button:hover {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+}
+
+.navbar-menu-button .lucide {
+    width: 25px;
+    height: 25px;
+}
+
+/* ================= EMPRESA ================= */
+
+.navbar-company {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    color: var(--navy);
+
+    font-size: 1.15rem;
+    font-weight: 750;
+
+    letter-spacing: -0.025em;
+}
+
+.navbar-company .lucide {
+    width: 27px;
+    height: 27px;
+
+    color: var(--primary-dark);
+
+    stroke-width: 2;
+}
+
+.navbar-company span {
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ================= PERFIL ================= */
+
+.navbar-profile {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 6px 10px;
+
+    border: none;
+    border-radius: 13px;
+
+    background: transparent;
+
+    text-align: left;
+
+    transition: background-color 180ms ease;
+}
+
+.navbar-profile:hover,
+.navbar-profile.show {
+    background: var(--surface-secondary);
+}
+
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #FFEDD5,
+        #FED7AA
+    );
+
+    color: #AC3C0B;
+
+    font-size: 1rem;
+    font-weight: 800;
+
+    letter-spacing: -0.025em;
+}
+
+.profile-information {
+    display: flex;
+    flex-direction: column;
+
+    gap: 2px;
+}
+
+.profile-name {
+    color: var(--text-primary);
+
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.profile-role {
+    color: var(--text-muted);
+
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.profile-chevron {
+    width: 18px;
+    height: 18px;
+
+    color: var(--text-secondary);
+
+    transition: transform 200ms ease;
+}
+
+.navbar-profile.show .profile-chevron {
+    transform: rotate(180deg);
+}
+
+/* ================= PERFIL DESPLEGABLE ================= */
+
+.profile-dropdown {
+    width: 285px;
+    max-width: calc(100vw - 30px);
+
+    padding: 12px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--border);
+    border-radius: 17px;
+
+    box-shadow: var(--shadow-lg);
+}
+
+.profile-dropdown-header {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 10px;
+}
+
+.profile-dropdown-header strong {
+    display: block;
+
+    color: var(--text-primary);
+
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.profile-dropdown-header small {
+    display: block;
+
+    color: var(--text-muted);
+
+    font-size: 0.8rem;
+}
+
+.profile-dropdown-info {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 10px 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.875rem;
+}
+
+.profile-dropdown-info .lucide {
+    width: 18px;
+    height: 18px;
+
+    color: var(--text-muted);
+}
+
+.profile-logout {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: transparent;
+
+    color: var(--danger);
+
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    transition: background-color 180ms ease;
+}
+
+.profile-logout:hover {
+    background: var(--danger-bg);
+}
+
+.profile-logout .lucide {
+    width: 19px;
+    height: 19px;
+}
+
+/* ================= PIE DE PÁGINA ================= */
+
+.app-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-top: auto;
+
+    padding: 18px 28px;
+
+    color: var(--text-muted);
+
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.app-footer-status {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.status-dot {
+    display: block;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #16A34A;
+
+    box-shadow:
+        0 0 0 4px rgba(22, 163, 74, 0.1);
+}
+
+/* ================= ADAPTACIÓN ================= */
+
+@media (max-width: 992px) {
+
+    .app-main,
+    .app-layout.sidebar-collapsed .app-main {
+        margin-left: 0;
+    }
+
+    .app-navbar {
+        padding: 0 18px;
+    }
+
+    .navbar-left,
+    .navbar-right {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .profile-information,
+    .navbar-divider,
+    .profile-chevron {
+        display: none;
+    }
+
+    .navbar-company {
+        font-size: 0.95rem;
+        gap: 8px;
+    }
+
+    .navbar-company .lucide {
+        width: 22px;
+        height: 22px;
+    }
+
+    .profile-avatar {
+        width: 40px;
+        height: 40px;
+        font-size: 0.875rem;
+    }
+
+    .navbar-profile {
+        padding: 0;
+    }
+
+    .app-navbar {
+        padding: 0 14px;
+        gap: 10px;
+    }
+
+    .app-footer {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .navbar-company .lucide {
+        display: none;
+    }
+
+    .app-footer {
+        font-size: 0.7rem;
+    }
+}

@@ -1,0 +1,92 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+    {% block page_title %}Dashboard{% endblock %}
+    | {{ app_name }}
+{% endblock %}
+
+{% block styles %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/layout.css') }}"
+>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/sidebar.css') }}"
+>
+
+{% block page_styles %}{% endblock %}
+
+{% endblock %}
+
+{% block body_class %}dashboard-body{% endblock %}
+
+{% block content %}
+
+<div class="app-layout" id="app-layout">
+
+    <!-- Menú lateral -->
+
+    {% include "components/sidebar.html" %}
+
+    <!-- Fondo para dispositivos móviles -->
+
+    <div
+        class="sidebar-overlay"
+        id="sidebar-overlay"
+        aria-hidden="true"
+    ></div>
+
+    <!-- Contenedor principal -->
+
+    <div class="app-main" id="app-main">
+
+        <!-- Barra superior -->
+
+        {% include "components/navbar.html" %}
+
+        <!-- Contenido dinámico -->
+
+        <main class="app-content" id="app-content">
+
+            {% block dashboard_content %}
+
+            {% endblock %}
+
+        </main>
+
+        <!-- Pie de página -->
+
+        <footer class="app-footer">
+
+            <span>
+                {{ app_name }} · Versión {{ app_version }}
+            </span>
+
+            <span class="app-footer-status">
+
+                <span class="status-dot"></span>
+
+                Sesión activa
+
+            </span>
+
+        </footer>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script
+    src="{{ url_for('static', filename='js/layout.js') }}"
+></script>
+
+{% block page_scripts %}{% endblock %}
+
+{% endblock %}

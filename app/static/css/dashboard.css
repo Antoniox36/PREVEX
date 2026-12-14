@@ -1,0 +1,349 @@
+/* =====================================================
+   PREVEX - Dashboard
+   ===================================================== */
+
+.dashboard-home {
+    width: 100%;
+
+    max-width: 1920px;
+
+    margin: 0 auto;
+}
+
+/* ================= ENCABEZADO ================= */
+
+.dashboard-home .px-page-header {
+    margin-bottom: 28px;
+}
+
+.dashboard-home .px-page-title {
+    font-size: clamp(
+        1.75rem,
+        2.4vw,
+        2.5rem
+    );
+
+    font-weight: 800;
+
+    letter-spacing: -0.045em;
+}
+
+.dashboard-home .px-page-description {
+    margin-top: 8px;
+
+    font-size: 0.95rem;
+}
+
+/* ================= INDICADORES ================= */
+
+.dashboard-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin-bottom: 26px;
+}
+
+.dashboard-stats .px-stat {
+    min-width: 0;
+    min-height: 145px;
+
+    padding: 24px 20px;
+
+    gap: 17px;
+
+    border: 1px solid #E5EAF0;
+
+    box-shadow:
+        0 3px 12px rgba(15, 23, 42, 0.045);
+}
+
+.dashboard-stats .px-stat:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.dashboard-stats .px-stat-icon {
+    width: 62px;
+    height: 66px;
+
+    background: linear-gradient(
+        145deg,
+        #FFF1E5,
+        #FFE2C8
+    );
+
+    color: #C24A08;
+
+    border-radius: 16px;
+}
+
+.dashboard-stats .px-stat-icon .lucide {
+    width: 32px;
+    height: 32px;
+
+    stroke-width: 1.9;
+}
+
+.dashboard-stats .px-stat-label {
+    margin-bottom: 8px;
+
+    color: #334155;
+
+    font-size: 0.91rem;
+    font-weight: 650;
+
+    line-height: 1.35;
+}
+
+.dashboard-stats .px-stat-value {
+    font-size: clamp(
+        2rem,
+        2.8vw,
+        3rem
+    );
+
+    font-weight: 800;
+
+    letter-spacing: -0.05em;
+    line-height: 1;
+}
+
+/* ================= SECCIONES ================= */
+
+.dashboard-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+
+    margin-bottom: 26px;
+}
+
+.dashboard-grid .px-card {
+    min-width: 0;
+
+    padding: 26px;
+
+    box-shadow:
+        0 3px 12px rgba(15, 23, 42, 0.045);
+}
+
+.dashboard-grid .px-card-title {
+    font-size: 1.25rem;
+    font-weight: 750;
+}
+
+.dashboard-section-icon {
+    width: 24px;
+    height: 24px;
+
+    color: var(--text-muted);
+}
+
+/* ================= LISTADOS ================= */
+
+.dashboard-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    min-height: 63px;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.dashboard-list-item:last-child {
+    border-bottom: none;
+}
+
+.dashboard-list-label {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.95rem;
+    font-weight: 550;
+}
+
+.dashboard-list-label .lucide {
+    width: 24px;
+    height: 24px;
+}
+
+.dashboard-list-item strong {
+    font-size: 1.15rem;
+    font-weight: 750;
+}
+
+.dashboard-icon-orange {
+    color: #D97706;
+}
+
+.dashboard-icon-blue {
+    color: #2563EB;
+}
+
+.dashboard-icon-green {
+    color: #16A34A;
+}
+
+.dashboard-icon-red {
+    color: #DC2626;
+}
+
+/* ================= ALERTAS ================= */
+
+.dashboard-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 18px;
+
+    padding: 21px 25px;
+
+    border: 1px solid #FED7AA;
+    border-radius: 16px;
+
+    background: linear-gradient(
+        110deg,
+        #FFF1E2,
+        #FFE4CC
+    );
+}
+
+.dashboard-alert-content {
+    display: flex;
+    align-items: center;
+
+    gap: 17px;
+}
+
+.dashboard-alert-content .lucide {
+    width: 32px;
+    height: 32px;
+
+    color: #C2410C;
+
+    stroke-width: 2;
+}
+
+.dashboard-alert-content strong {
+    display: block;
+
+    color: #7C2D12;
+
+    font-size: 1.05rem;
+    font-weight: 750;
+}
+
+.dashboard-alert-content p {
+    margin: 4px 0 0;
+
+    color: #9A3412;
+
+    font-size: 0.875rem;
+}
+
+/* ================= PANTALLAS MEDIANAS ================= */
+
+@media (max-width: 1450px) {
+
+    .dashboard-stats {
+        gap: 15px;
+    }
+
+    .dashboard-stats .px-stat {
+        padding: 20px 16px;
+        gap: 12px;
+    }
+
+    .dashboard-stats .px-stat-icon {
+        width: 52px;
+        height: 56px;
+    }
+
+    .dashboard-stats .px-stat-icon .lucide {
+        width: 27px;
+        height: 27px;
+    }
+
+    .dashboard-stats .px-stat-label {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 1200px) {
+
+    .dashboard-stats {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-stats .px-stat {
+        min-height: 125px;
+    }
+
+    .dashboard-grid {
+        gap: 18px;
+    }
+
+    .dashboard-grid .px-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-stats {
+        gap: 14px;
+    }
+
+    .dashboard-grid .px-card-title {
+        font-size: 1.1rem;
+    }
+
+    .dashboard-alert {
+        padding: 18px;
+    }
+
+    .dashboard-list-label {
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-stats .px-stat {
+        min-height: 108px;
+    }
+
+    .dashboard-alert-content {
+        align-items: flex-start;
+    }
+}

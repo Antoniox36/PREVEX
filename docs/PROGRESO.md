@@ -2,9 +2,9 @@
 
 Última actualización: 14 de diciembre de 2026.
 
-Fase actual: 6.3 - Autenticación completada.
+Fase actual: 7.1 - Estructura principal del Dashboard completada.
 
-Siguiente fase: 7.1 - Estructura principal del Dashboard.
+Siguiente fase: 7.2 - Servicios estadísticos y consultas administrativas.
 
 ## Convenciones
 
@@ -223,16 +223,53 @@ Será reemplazado durante la fase 7.
 
 ## Fase 7. Dashboard
 
-- [ ] Plantilla principal.
-- [ ] Menú lateral plegable.
-- [ ] Barra superior.
-- [ ] Perfil del usuario.
-- [ ] Indicadores dinámicos.
-- [ ] Gráficas.
+### Fase 7.1. Estructura principal
+
+- [x] Plantilla principal mediante Jinja2.
+- [x] Menú lateral azul marino.
+- [x] Navegación agrupada por categorías.
+- [x] Menú lateral plegable.
+- [x] Implementación de preferencias mediante localStorage.
+- [x] Barra superior empresarial.
+- [x] Avatar dinámico mediante iniciales.
+- [x] Perfil desplegable.
+- [x] Integración con empleados, puestos y áreas.
+- [x] Identificación del rol autenticado.
+- [x] Restricción visual de configuración.
+- [x] Tarjetas estadísticas dinámicas.
+- [x] Resumen de seguimiento general.
+- [x] Resumen de medidas correctivas.
+- [x] Alertas de vencimiento.
+- [x] Integración de cierre de sesión.
+- [x] Conservación de las 31 pruebas automatizadas.
+
+### Fase 7.2. Servicios estadísticos
+
+- [ ] Clasificación estadística de riesgos.
+- [ ] Distribución de riesgos por área.
+- [ ] Distribución de riesgos por nivel.
+- [ ] Consulta de riesgos destacados.
+- [ ] Consulta de próximas inspecciones.
+- [ ] Consulta de medidas vencidas.
+- [ ] Consulta de inventario bajo.
+- [ ] Indicadores de cumplimiento.
+- [ ] Pruebas de servicios estadísticos.
+
+### Fase 7.3. Analítica visual
+
+- [ ] Gráficas dinámicas mediante Chart.js.
+- [ ] Sistema de notificaciones.
+- [ ] Contador de alertas.
 - [ ] Riesgos destacados.
-- [ ] Alertas de vencimientos.
 - [ ] Próximas inspecciones.
+
+### Fase 7.4. Integración y ajustes
+
+- [ ] Navegación mediante tarjetas.
 - [ ] Accesos rápidos.
+- [ ] Verificación en diferentes resoluciones.
+- [ ] Pruebas de navegación.
+- [ ] Ajustes visuales finales.
 
 ## Fase 8. Gestión de riesgos
 

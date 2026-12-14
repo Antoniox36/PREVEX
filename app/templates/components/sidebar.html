@@ -1,0 +1,253 @@
+{% macro menu_item(icono, nombre, endpoint=None) %}
+
+    {% if endpoint %}
+
+        {% set activo = request.endpoint == endpoint %}
+
+        <a
+            href="{{ url_for(endpoint) }}"
+            class="sidebar-link {% if activo %}active{% endif %}"
+            title="{{ nombre }}"
+            aria-label="{{ nombre }}"
+            {% if activo %}aria-current="page"{% endif %}
+        >
+
+            <i data-lucide="{{ icono }}"></i>
+
+            <span class="sidebar-text">
+                {{ nombre }}
+            </span>
+
+        </a>
+
+    {% else %}
+
+        <button
+            type="button"
+            class="sidebar-link sidebar-pending"
+            title="{{ nombre }} - Próximamente"
+            aria-label="{{ nombre }} - Próximamente"
+            disabled
+        >
+
+            <i data-lucide="{{ icono }}"></i>
+
+            <span class="sidebar-text">
+                {{ nombre }}
+            </span>
+
+        </button>
+
+    {% endif %}
+
+{% endmacro %}
+
+
+<aside
+    class="sidebar"
+    id="sidebar"
+    aria-label="Menú principal"
+>
+
+    <!-- Identidad visual -->
+
+    <div class="sidebar-header">
+
+        <a
+            href="{{ url_for('dashboard.index') }}"
+            class="sidebar-brand"
+            aria-label="PREVEX - Inicio"
+        >
+
+            <img
+                src="{{ url_for('static', filename='img/logo_prevex.png') }}"
+                alt=""
+                class="sidebar-logo"
+            >
+
+            <span class="sidebar-brand-name">
+                PREVEX
+            </span>
+
+        </a>
+
+        <button
+            type="button"
+            class="sidebar-mobile-close"
+            id="sidebar-mobile-close"
+            aria-label="Cerrar menú"
+        >
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+    <!-- Navegación -->
+
+    <nav class="sidebar-navigation">
+
+        <!-- GENERAL -->
+
+        <div class="sidebar-group">
+
+            <p class="sidebar-group-title">
+                General
+            </p>
+
+            {{ menu_item(
+                "layout-dashboard",
+                "Resumen",
+                "dashboard.index"
+            ) }}
+
+        </div>
+
+        <!-- ORGANIZACIÓN -->
+
+        <div class="sidebar-group">
+
+            <p class="sidebar-group-title">
+                Organización
+            </p>
+
+            {{ menu_item(
+                "users",
+                "Personal"
+            ) }}
+
+            {{ menu_item(
+                "layers",
+                "Áreas"
+            ) }}
+
+            {{ menu_item(
+                "briefcase-business",
+                "Puestos"
+            ) }}
+
+        </div>
+
+        <!-- SEGURIDAD LABORAL -->
+
+        <div class="sidebar-group">
+
+            <p class="sidebar-group-title">
+                Seguridad laboral
+            </p>
+
+            {{ menu_item(
+                "triangle-alert",
+                "Riesgos"
+            ) }}
+
+            {{ menu_item(
+                "siren",
+                "Incidentes"
+            ) }}
+
+            {{ menu_item(
+                "hard-hat",
+                "Equipos de protección"
+            ) }}
+
+            {{ menu_item(
+                "clipboard-check",
+                "Inspecciones"
+            ) }}
+
+            {{ menu_item(
+                "circle-check-big",
+                "Medidas correctivas"
+            ) }}
+
+        </div>
+
+        <!-- ADMINISTRACIÓN -->
+
+        <div class="sidebar-group">
+
+            <p class="sidebar-group-title">
+                Administración
+            </p>
+
+            {{ menu_item(
+                "chart-no-axes-combined",
+                "Reportes"
+            ) }}
+
+            {% if current_user.es_administrador %}
+
+                {{ menu_item(
+                    "settings",
+                    "Configuración"
+                ) }}
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+    <!-- Decoración inferior -->
+
+    <div class="sidebar-decoration">
+
+        <svg
+            viewBox="0 0 270 80"
+            fill="none"
+            aria-hidden="true"
+        >
+
+            <path d="M0 25 H95 L118 4 H235" />
+
+            <path d="M0 48 H75 L98 27 H190" />
+
+            <path d="M0 70 H155" />
+
+            <circle cx="235" cy="4" r="3.5" />
+
+            <circle cx="190" cy="27" r="3.5" />
+
+            <circle cx="155" cy="70" r="3.5" />
+
+        </svg>
+
+    </div>
+
+    <!-- Cierre de sesión -->
+
+    <div class="sidebar-footer">
+
+        <form
+            action="{{ url_for('auth.logout') }}"
+            method="POST"
+        >
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+            <button
+                type="submit"
+                class="sidebar-link sidebar-logout"
+                title="Cerrar sesión"
+                aria-label="Cerrar sesión"
+            >
+
+                <i data-lucide="log-out"></i>
+
+                <span class="sidebar-text">
+                    Cerrar sesión
+                </span>
+
+            </button>
+
+        </form>
+
+    </div>
+
+</aside>

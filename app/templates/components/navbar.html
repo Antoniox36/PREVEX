@@ -1,0 +1,189 @@
+{% set nombre_usuario = current_user.nombre_visible %}
+
+{% set partes_nombre = nombre_usuario.split() %}
+
+{% set iniciales = (
+    partes_nombre[0][0] ~
+    (partes_nombre[-1][0] if partes_nombre|length > 1 else '')
+)|upper %}
+
+
+<header class="app-navbar">
+
+    <!-- Sección izquierda -->
+
+    <div class="navbar-left">
+
+        <button
+            type="button"
+            class="navbar-menu-button"
+            id="sidebar-toggle"
+            aria-label="Alternar menú lateral"
+            aria-controls="sidebar"
+            aria-expanded="true"
+        >
+
+            <i data-lucide="panel-left"></i>
+
+        </button>
+
+        <div class="navbar-divider"></div>
+
+        <div class="navbar-company">
+
+            <i data-lucide="store"></i>
+
+            <span>
+
+                {{ empresa.nombre if empresa else
+                'Tienda y Lácteos Bethel' }}
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- Sección derecha -->
+
+    <div class="navbar-right">
+
+        <div class="navbar-divider"></div>
+
+        <div class="dropdown">
+
+            <button
+                type="button"
+                class="navbar-profile"
+                id="profile-menu"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+            >
+
+                <!-- Avatar -->
+
+                <div class="profile-avatar">
+
+                    {{ iniciales }}
+
+                </div>
+
+                <!-- Información del usuario -->
+
+                <div class="profile-information">
+
+                    <span class="profile-name">
+                        {{ current_user.nombre_visible }}
+                    </span>
+
+                    <span class="profile-role">
+                        {{ current_user.rol.nombre }}
+                    </span>
+
+                </div>
+
+                <i
+                    data-lucide="chevron-down"
+                    class="profile-chevron"
+                ></i>
+
+            </button>
+
+            <!-- Menú desplegable -->
+
+            <div
+                class="dropdown-menu dropdown-menu-end profile-dropdown"
+                aria-labelledby="profile-menu"
+            >
+
+                <div class="profile-dropdown-header">
+
+                    <div class="profile-avatar">
+
+                        {{ iniciales }}
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            {{ current_user.nombre_visible }}
+                        </strong>
+
+                        <small>
+                            {{ current_user.rol.nombre }}
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <div class="dropdown-divider"></div>
+
+                <div class="profile-dropdown-info">
+
+                    <i data-lucide="user-round"></i>
+
+                    <span>
+                        {{ current_user.username }}
+                    </span>
+
+                </div>
+
+                {% if current_user.empleado %}
+
+                    <div class="profile-dropdown-info">
+
+                        <i data-lucide="briefcase-business"></i>
+
+                        <span>
+                            {{ current_user.empleado.puesto.nombre }}
+                        </span>
+
+                    </div>
+
+                    <div class="profile-dropdown-info">
+
+                        <i data-lucide="map-pin"></i>
+
+                        <span>
+                            {{ current_user.empleado.area.nombre }}
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+                <div class="dropdown-divider"></div>
+
+                <form
+                    method="POST"
+                    action="{{ url_for('auth.logout') }}"
+                >
+
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token() }}"
+                    >
+
+                    <button
+                        type="submit"
+                        class="profile-logout"
+                    >
+
+                        <i data-lucide="log-out"></i>
+
+                        Cerrar sesión
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
