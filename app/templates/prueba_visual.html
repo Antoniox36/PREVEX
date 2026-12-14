@@ -1,0 +1,455 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+PREVEX | Prueba visual
+{% endblock %}
+
+{% block content %}
+
+<main class="container py-5">
+
+    <div class="px-page-header px-fade-up">
+
+        <div class="d-flex align-items-center gap-3">
+
+            <img
+                src="{{ url_for('static', filename='img/logo_prevex.png') }}"
+                alt="PREVEX"
+                width="65"
+            >
+
+            <div>
+
+                <h1 class="mb-0">PREVEX</h1>
+
+                <p class="mb-0">
+                    Tienda y Lácteos Bethel
+                </p>
+
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            class="px-btn px-btn-primary"
+            id="probar-notificacion"
+        >
+            <i data-lucide="bell"></i>
+            Probar notificación
+        </button>
+
+    </div>
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <div class="px-card px-stat px-card-interactive">
+
+                <div class="px-stat-icon">
+                    <i data-lucide="users"></i>
+                </div>
+
+                <div>
+
+                    <p class="px-stat-label">
+                        Empleados activos
+                    </p>
+
+                    <p class="px-stat-value">
+                        {{ datos.empleados_activos }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <div class="px-card px-stat px-card-interactive">
+
+                <div class="px-stat-icon">
+                    <i data-lucide="triangle-alert"></i>
+                </div>
+
+                <div>
+
+                    <p class="px-stat-label">
+                        Riesgos registrados
+                    </p>
+
+                    <p class="px-stat-value">
+                        {{ datos.riesgos_registrados }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <div class="px-card px-stat px-card-interactive">
+
+                <div class="px-stat-icon">
+                    <i data-lucide="siren"></i>
+                </div>
+
+                <div>
+
+                    <p class="px-stat-label">
+                        Accidentes e incidentes
+                    </p>
+
+                    <p class="px-stat-value">
+                        {{ datos.eventos_registrados }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <div class="px-card px-stat px-card-interactive">
+
+                <div class="px-stat-icon">
+                    <i data-lucide="clipboard-check"></i>
+                </div>
+
+                <div>
+
+                    <p class="px-stat-label">
+                        Medidas pendientes
+                    </p>
+
+                    <p class="px-stat-value">
+                        {{ datos.medidas_pendientes }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-6">
+
+            <section class="px-card h-100">
+
+                <div class="px-card-header">
+
+                    <h2 class="px-card-title">
+                        Clasificación de riesgos
+                    </h2>
+
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mb-4">
+
+                    <span class="px-badge px-risk-low">
+                        Bajo
+                    </span>
+
+                    <span class="px-badge px-risk-moderate">
+                        Moderado
+                    </span>
+
+                    <span class="px-badge px-risk-high">
+                        Alto
+                    </span>
+
+                    <span class="px-badge px-risk-critical">
+                        Crítico
+                    </span>
+
+                </div>
+
+                <div class="px-alert px-alert-success mb-3">
+
+                    <i data-lucide="circle-check"></i>
+
+                    Componentes cargados correctamente.
+
+                </div>
+
+                <div class="px-alert px-alert-warning">
+
+                    <i data-lucide="triangle-alert"></i>
+
+                    {{ datos.vencidas_sin_cerrar }}
+                    medidas vencidas sin cerrar.
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <section class="px-card h-100">
+
+                <div class="px-card-header">
+
+                    <h2 class="px-card-title">
+                        Controles de formulario
+                    </h2>
+
+                </div>
+
+                <div class="px-form-group">
+
+                    <label class="px-label" for="usuario">
+                        Usuario
+                    </label>
+
+                    <div class="px-input-wrapper">
+
+                        <i data-lucide="user"></i>
+
+                        <input
+                            type="text"
+                            id="usuario"
+                            class="px-input"
+                            placeholder="Ingrese su usuario"
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button
+                        type="button"
+                        class="px-btn px-btn-primary"
+                    >
+                        <i data-lucide="save"></i>
+                        Guardar
+                    </button>
+
+                    <button
+                        type="button"
+                        class="px-btn px-btn-secondary"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="button"
+                        class="px-btn px-btn-danger"
+                    >
+                        <i data-lucide="trash-2"></i>
+                        Eliminar
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+    <section class="px-card mt-4">
+
+        <h2 class="px-card-title mb-4">
+            Medidas correctivas
+        </h2>
+
+        <div style="height: 260px;">
+
+            <canvas
+    id="grafica-prueba"
+    data-pendientes="{{ datos.medidas_pendientes }}"
+    data-verificar="{{ datos.por_verificar }}"
+    data-cerradas="{{ datos.cerradas }}"
+></canvas>
+
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script
+    src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"
+></script>
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // =====================================
+        // PRUEBA DE NOTIFICACIONES
+        // =====================================
+
+        const botonNotificacion = document.getElementById(
+            "probar-notificacion"
+        );
+
+        if (botonNotificacion) {
+
+            botonNotificacion.addEventListener(
+                "click",
+                function () {
+
+                    PREVEX.notificar(
+                        "¡Bienvenido a PREVEX!",
+                        "success"
+                    );
+
+                }
+            );
+        }
+
+        // =====================================
+        // GRÁFICA DE MEDIDAS CORRECTIVAS
+        // =====================================
+
+        const grafica = document.getElementById(
+            "grafica-prueba"
+        );
+
+        if (!grafica) {
+            return;
+        }
+
+        if (typeof Chart === "undefined") {
+
+            console.error(
+                "PREVEX: Chart.js no se cargó correctamente."
+            );
+
+            return;
+        }
+
+        // Obtener datos proporcionados por Flask
+
+        const pendientes = Number(
+            grafica.dataset.pendientes
+        );
+
+        const verificar = Number(
+            grafica.dataset.verificar
+        );
+
+        const cerradas = Number(
+            grafica.dataset.cerradas
+        );
+
+        // Configuración de la gráfica
+
+        new Chart(grafica, {
+
+            type: "doughnut",
+
+            data: {
+
+                labels: [
+                    "Pendientes",
+                    "Por verificar",
+                    "Cerradas"
+                ],
+
+                datasets: [{
+
+                    data: [
+                        pendientes,
+                        verificar,
+                        cerradas
+                    ],
+
+                    backgroundColor: [
+                        "#F97316",
+                        "#2563EB",
+                        "#16A34A"
+                    ],
+
+                    borderWidth: 4,
+                    borderColor: "#FFFFFF",
+                    hoverOffset: 8
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                cutout: "72%",
+
+                animation: {
+                    duration: 800
+                },
+
+                plugins: {
+
+                    legend: {
+
+                        position: "bottom",
+
+                        labels: {
+
+                            usePointStyle: true,
+
+                            padding: 20,
+
+                            font: {
+                                family: "Inter",
+                                size: 13
+                            }
+
+                        }
+
+                    },
+
+                    tooltip: {
+
+                        backgroundColor: "#0F172A",
+
+                        padding: 12,
+
+                        cornerRadius: 10,
+
+                        titleFont: {
+                            family: "Inter",
+                            size: 14
+                        },
+
+                        bodyFont: {
+                            family: "Inter",
+                            size: 13
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    });
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,131 @@
+/* ================================================
+   PREVEX - Animaciones
+   ================================================ */
+
+@keyframes pxFadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pxFadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pxSlideLeft {
+
+    from {
+        opacity: 0;
+        transform: translateX(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pxScaleIn {
+
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pxSpin {
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.px-fade-in {
+    animation: pxFadeIn 350ms ease both;
+}
+
+.px-fade-up {
+    animation: pxFadeUp 400ms ease backwards;
+}
+
+.px-slide-left {
+    animation: pxSlideLeft 350ms ease backwards;
+}
+
+.px-scale-in {
+    animation: pxScaleIn 300ms ease backwards;
+}
+
+.px-delay-1 {
+    animation-delay: 80ms;
+}
+
+.px-delay-2 {
+    animation-delay: 160ms;
+}
+
+.px-delay-3 {
+    animation-delay: 240ms;
+}
+
+.px-delay-4 {
+    animation-delay: 320ms;
+}
+
+.px-spinner {
+    display: inline-block;
+
+    width: 20px;
+    height: 20px;
+
+    border: 3px solid currentColor;
+    border-right-color: transparent;
+
+    border-radius: 50%;
+
+    animation: pxSpin 700ms linear infinite;
+}
+
+.px-toast {
+    animation: pxSlideLeft 300ms ease;
+}
+
+.px-toast-exit {
+    opacity: 0;
+    transform: translateX(20px);
+
+    transition:
+        opacity 200ms ease,
+        transform 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 from sqlalchemy import text, inspect
 
 from config import Config
@@ -125,4 +125,14 @@ def create_app(config_class=Config):
                 )
             }), 500
 
+    # Pantalla temporal de validación visual
+    @app.get("/prueba-visual")
+    def prueba_visual():
+
+        from app.services.resumen import resumen
+
+        return render_template(
+            "prueba_visual.html",
+            datos=resumen()
+        )
     return app
