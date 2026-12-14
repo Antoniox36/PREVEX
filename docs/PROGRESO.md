@@ -147,7 +147,7 @@ con el paso del tiempo.
 - [x] Escudo anaranjado.
 - [x] Fotografía original.
 - [ ] Favicon.
-- [ ] Icono del ejecutable.
+- [x] Icono del ejecutable.
 
 ## Fase 5.2. Recursos locales
 
