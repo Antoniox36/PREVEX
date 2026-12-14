@@ -1,0 +1,245 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block page_title %}
+Equipos de protección
+{% endblock %}
+
+{% block page_styles %}
+
+{% for hoja in [
+    'dashboard',
+    'riesgos',
+    'equipos'
+] %}
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/' ~ hoja ~ '.css') }}"
+    >
+
+{% endfor %}
+
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="risk-page">
+
+    {% block equipo %}
+
+    <!-- Encabezado -->
+
+    <header class="px-page-header">
+
+        <h1 class="px-page-title">
+            Equipos de protección
+        </h1>
+
+        {% if current_user.es_administrador %}
+
+            <a
+                class="px-btn px-btn-primary"
+                href="{{ url_for('equipos.editar') }}"
+            >
+
+                + Registrar equipo
+
+            </a>
+
+        {% endif %}
+
+    </header>
+
+    <!-- Buscador -->
+
+    <form class="px-card eq-barra">
+
+        <input
+            class="risk-input"
+            name="q"
+            aria-label="Buscar equipo"
+            placeholder="Código o nombre"
+            value="{{ request.args.get('q','') }}"
+        >
+
+        <label>
+
+            <input
+                type="checkbox"
+                name="bajo"
+                {% if request.args.get('bajo') %}
+                    checked
+                {% endif %}
+            >
+
+            Bajo el mínimo
+
+        </label>
+
+        <button class="px-btn px-btn-primary">
+
+            Buscar
+
+        </button>
+
+        <a
+            class="risk-outline-btn"
+            href="{{ url_for('equipos.index') }}"
+        >
+
+            Limpiar
+
+        </a>
+
+    </form>
+
+    <!-- Inventario -->
+
+    <section class="px-card risk-table-card">
+
+        <div class="risk-table-header">
+
+            <strong>
+                Inventario
+            </strong>
+
+            <span class="risk-counter">
+
+                {{ lista|length }} resultados
+
+            </span>
+
+        </div>
+
+        <div class="risk-table-wrapper">
+
+            <table class="risk-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Equipo</th>
+
+                        <th>Ingresadas</th>
+
+                        <th>Entregadas</th>
+
+                        <th>Disponibles</th>
+
+                        <th>Mínimo</th>
+
+                        <th>Renovaciones</th>
+
+                        <th>Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for e, avisos in lista %}
+
+                        <tr>
+
+                            <td>
+
+                                <strong>
+                                    {{ e.nombre }}
+                                </strong>
+
+                                <br>
+
+                                {{ e.codigo }}
+
+                            </td>
+
+                            <td>
+
+                                {{ e.unidades_ingresadas }}
+
+                            </td>
+
+                            <td>
+
+                                {{ e.unidades_ingresadas - e.disponible }}
+
+                            </td>
+
+                            <td>
+
+                                <span
+                                    class="risk-tag
+                                    {{ 'risk-critical' if not e.disponible else 'risk-high' if e.disponible < e.stock_minimo else 'risk-low' }}"
+                                >
+
+                                    {{ e.disponible }}
+
+                                    {{ '· Agotado' if not e.disponible else '· Bajo' if e.disponible < e.stock_minimo else '' }}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                {{ e.stock_minimo }}
+
+                            </td>
+
+                            <td>
+
+                                {{ avisos ~ ' por revisar' if avisos else 'Al día' }}
+
+                            </td>
+
+                            <td>
+
+                                <a
+                                    class="risk-outline-btn"
+                                    href="{{ url_for('equipos.detalle', id=e.id) }}"
+                                >
+
+                                    Ver detalle
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="7">
+
+                                Sin resultados.
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="eq-nota">
+
+            Se señalan las renovaciones vencidas
+            o previstas en los próximos 7 días.
+
+        </p>
+
+    </section>
+
+    {% endblock %}
+
+</div>
+
+{% endblock %}

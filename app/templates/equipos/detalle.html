@@ -1,0 +1,186 @@
+{% extends "equipos/index.html" %}
+
+{% block equipo %}
+
+<header class="px-page-header">
+
+    <div>
+
+        <h1 class="px-page-title">
+
+            {{ e.nombre }}
+
+        </h1>
+
+        {{ e.codigo }}
+        ·
+        {{ e.disponible }} disponibles
+        ·
+        Mínimo {{ e.stock_minimo }}
+
+    </div>
+
+    <div class="risk-filter-actions flex-wrap">
+
+        <a
+            class="risk-outline-btn"
+            href="{{ url_for('equipos.index') }}"
+        >
+
+            Volver
+
+        </a>
+
+        {% if current_user.es_administrador %}
+
+            <a
+                class="risk-outline-btn"
+                href="{{ url_for('equipos.editar', id=e.id) }}"
+            >
+
+                Editar o reabastecer
+
+            </a>
+
+        {% endif %}
+
+        {% if e.disponible %}
+
+            <a
+                class="px-btn px-btn-primary"
+                href="{{ url_for('equipos.entrega', id=e.id) }}"
+            >
+
+                Registrar entrega
+
+            </a>
+
+        {% else %}
+
+            <span class="risk-tag risk-critical">
+
+                Agotado
+
+            </span>
+
+        {% endif %}
+
+    </div>
+
+</header>
+
+<!-- Historial -->
+
+<section class="px-card risk-table-card">
+
+    <div class="risk-table-header">
+
+        <strong>
+            Historial de entregas
+        </strong>
+
+        <span class="risk-counter">
+
+            {{ filas|length }}
+            {{ 'registro' if filas|length == 1 else 'registros' }}
+
+        </span>
+
+    </div>
+
+    <div class="risk-table-wrapper">
+
+        <table class="risk-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Empleado</th>
+
+                    <th>Cantidad</th>
+
+                    <th>Entrega</th>
+
+                    <th>Renovación</th>
+
+                    <th>Estado</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for x, estado in filas %}
+
+                    <tr>
+
+                        <td>
+
+                            <a
+                                href="{{ url_for('empleados.expediente', id=x.empleado_id) }}"
+                            >
+
+                                {{ x.empleado.nombre_completo }}
+
+                            </a>
+
+                        </td>
+
+                        <td>
+
+                            {{ x.cantidad }}
+
+                        </td>
+
+                        <td>
+
+                            {{ x.fecha_entrega.strftime('%d/%m/%Y') }}
+
+                        </td>
+
+                        <td>
+
+                            {{ x.fecha_renovacion.strftime('%d/%m/%Y') if x.fecha_renovacion else '—' }}
+
+                        </td>
+
+                        <td>
+
+                            <span
+                                class="risk-tag
+                                {{ 'risk-critical' if estado=='Vencida' else 'risk-high' if estado=='Próxima' else 'status-open' }}"
+                            >
+
+                                {{ estado }}
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="5">
+
+                            Todavía no hay entregas.
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

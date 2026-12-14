@@ -2,9 +2,9 @@
 
 Última actualización: 14 de diciembre de 2026.
 
-Fase actual: 10 - Accidentes e incidentes completada.
+Fase actual: 11 - Equipos de protección personal completada.
 
-Siguiente fase: 11 - Equipos de protección personal.
+Siguiente fase: 12 y 13 - Inspecciones, hallazgos y medidas correctivas.
 
 ## Convenciones
 
@@ -406,14 +406,34 @@ Participantes:
 Se comprobó la actualización de los tres expedientes
 individuales y del contador general de acontecimientos.
 
-## Fase 11. Equipos de protección
+## Fase 11. Equipos de protección personal
 
-- [ ] Inventario.
-- [ ] Registro de equipos.
-- [ ] Entregas.
-- [ ] Historial.
-- [ ] Renovaciones.
-- [ ] Alertas.
+- [x] Inventario de equipos.
+- [x] Registro de equipos.
+- [x] Edición y reabastecimiento.
+- [x] Control de existencias mínimas.
+- [x] Cálculo automático de disponibilidad.
+- [x] Registro de entregas individuales.
+- [x] Historial de entregas.
+- [x] Programación de renovaciones.
+- [x] Identificación de renovaciones próximas y vencidas.
+- [x] Validación de cantidades.
+- [x] Protección contra existencias insuficientes.
+- [x] Integración con expedientes laborales.
+- [x] Integración con alertas de inventario.
+- [x] Restricciones por rol.
+- [x] Verificación visual del inventario y entregas.
+
+### Caso de integración
+
+Se registraron 10 pares de calzado antideslizante.
+
+Se realizó la entrega de un par a Clara Sol,
+perteneciente al área de Refrigeración y lácteos.
+
+Existencias posteriores: 9 pares.
+
+Renovación programada para el 14 de junio de 2027.
 
 ## Fase 12. Inspecciones y hallazgos
 

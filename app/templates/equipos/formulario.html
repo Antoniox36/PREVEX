@@ -1,0 +1,111 @@
+{% extends "equipos/index.html" %}
+
+{% block equipo %}
+
+<header class="px-page-header">
+
+    <h1 class="px-page-title">
+
+        {% block titulo %}
+
+            {{ 'Editar o reabastecer' if e else 'Registrar equipo' }}
+
+        {% endblock %}
+
+    </h1>
+
+    <a
+        class="risk-outline-btn"
+        href="{{ url_for('equipos.detalle', id=e.id) if e else url_for('equipos.index') }}"
+    >
+
+        Volver
+
+    </a>
+
+</header>
+
+<div class="risk-form-grid">
+
+    <!-- Formulario -->
+
+    <form
+        method="post"
+        class="px-card risk-form-card"
+    >
+
+        {{ form.hidden_tag() }}
+
+        {% for campo in form
+            if campo.type not in ['CSRFTokenField','HiddenField']
+        %}
+
+            <div class="risk-field">
+
+                {{ campo.label }}
+
+                {{ campo(class="risk-input") }}
+
+                {% for error in campo.errors %}
+
+                    <small class="text-danger">
+
+                        {{ error }}
+
+                    </small>
+
+                {% endfor %}
+
+            </div>
+
+        {% endfor %}
+
+        <button class="px-btn px-btn-primary">
+
+            {% block boton %}
+
+                Guardar equipo
+
+            {% endblock %}
+
+        </button>
+
+    </form>
+
+    <!-- Información complementaria -->
+
+    <aside class="px-card risk-form-card">
+
+        <h2 class="px-card-title">
+
+            {{ e.nombre if e else 'Inventario inicial' }}
+
+        </h2>
+
+        {% if e %}
+
+            <strong>
+
+                {{ e.disponible }} disponibles
+                ·
+                Mínimo {{ e.stock_minimo }}
+
+            </strong>
+
+        {% endif %}
+
+        <div class="risk-help">
+
+            {% block ayuda %}
+
+                {{ 'Ingrese solo las unidades nuevas. Use 0 si solo cambia los datos.' if e else 'Registre las unidades iniciales y el mínimo para las alertas.' }}
+
+            {% endblock %}
+
+        </div>
+
+    </aside>
+
+</div>
+
+{% endblock %}
