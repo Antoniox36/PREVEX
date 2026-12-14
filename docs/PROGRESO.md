@@ -2,9 +2,9 @@
 
 Última actualización: 14 de diciembre de 2026.
 
-Fase actual: 9 - Gestión de personal y organización completada.
+Fase actual: 10 - Accidentes e incidentes completada.
 
-Siguiente fase: 10 - Accidentes e incidentes laborales.
+Siguiente fase: 11 - Equipos de protección personal.
 
 ## Convenciones
 
@@ -373,14 +373,38 @@ Escala interna utilizada para la demostración académica.
 - Completar descripciones organizacionales.
 - Refinar presentación del formulario de empleados.
 
-## Fase 10. Accidentes e incidentes
+## Fase 10. Accidentes e incidentes laborales
 
-- [ ] Registro.
-- [ ] Consulta.
-- [ ] Edición.
-- [ ] Participantes.
-- [ ] Acciones inmediatas.
-- [ ] Historial.
+- [x] Registro de acontecimientos.
+- [x] Clasificación de accidentes e incidentes.
+- [x] Edición de registros.
+- [x] Consulta de detalles.
+- [x] Historial cronológico.
+- [x] Búsqueda y filtrado.
+- [x] Asociación con áreas de trabajo.
+- [x] Asociación con riesgos laborales.
+- [x] Selección de múltiples empleados.
+- [x] Clasificación de participantes.
+- [x] Registro de acciones inmediatas.
+- [x] Validación de fechas.
+- [x] Integración con expedientes individuales.
+- [x] Actualización del Dashboard.
+- [x] Restricciones por rol.
+- [x] Verificación visual.
+
+### Caso de integración comprobado
+
+Incidente número 4, correspondiente al área de
+Refrigeración y lácteos.
+
+Participantes:
+
+- Clara Sol — Afectado.
+- Marco Luna — Testigo.
+- Elena Reyes — Informante.
+
+Se comprobó la actualización de los tres expedientes
+individuales y del contador general de acontecimientos.
 
 ## Fase 11. Equipos de protección
 

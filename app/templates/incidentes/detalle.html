@@ -1,0 +1,113 @@
+{% extends "incidentes/index.html" %}
+
+{% block evento %}
+
+<header class="px-page-header">
+
+    <h1 class="px-page-title">
+
+        {{ e.tipo }} #{{ e.id }}
+
+    </h1>
+
+    <div class="risk-filter-actions">
+
+        <a
+            class="risk-outline-btn"
+            href="{{ url_for('incidentes.index') }}"
+        >
+
+            Volver
+
+        </a>
+
+        {% if current_user.es_administrador %}
+
+            <a
+                class="px-btn px-btn-primary"
+                href="{{ url_for('incidentes.editar', id=e.id) }}"
+            >
+
+                Editar
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</header>
+
+<div class="dashboard-grid">
+
+    <!-- Información del evento -->
+
+    <article class="px-card ev-info">
+
+        <h2 class="px-card-title">
+
+            {{ e.area.nombre }}
+            ·
+            {{ e.fecha_hora.strftime('%d/%m/%Y %H:%M') }}
+
+        </h2>
+
+        <p>{{ e.descripcion }}</p>
+
+        <strong>
+            Riesgo asociado
+        </strong>
+
+        <p>{{ e.riesgo.descripcion if e.riesgo else 'Sin asociación' }}</p>
+
+        <strong>
+            Acción inmediata
+        </strong>
+
+        <p>{{ e.accion_inmediata or 'Sin registrar' }}</p>
+
+    </article>
+
+    <!-- Participantes -->
+
+    <article class="px-card">
+
+        <h2 class="px-card-title">
+
+            Participantes
+
+        </h2>
+
+        {% for p in e.participantes %}
+
+            <div class="dashboard-list-item">
+
+                <a
+                    href="{{ url_for('empleados.expediente', id=p.empleado_id) }}"
+                >
+
+                    {{ p.empleado.nombre_completo }}
+
+                </a>
+
+                <span class="risk-status status-follow">
+
+                    {{ p.participacion }}
+
+                </span>
+
+            </div>
+
+        {% else %}
+
+            <p>
+                Sin participantes registrados.
+            </p>
+
+        {% endfor %}
+
+    </article>
+
+</div>
+
+{% endblock %}

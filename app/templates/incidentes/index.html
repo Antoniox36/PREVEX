@@ -1,0 +1,226 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block page_title %}
+Accidentes e incidentes
+{% endblock %}
+
+{% block page_styles %}
+
+{% for hoja in [
+    'dashboard',
+    'riesgos',
+    'incidentes'
+] %}
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/' ~ hoja ~ '.css') }}"
+    >
+
+{% endfor %}
+
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="risk-page">
+
+    {% block evento %}
+
+    <!-- Encabezado -->
+
+    <header class="px-page-header">
+
+        <h1 class="px-page-title">
+            Accidentes e incidentes
+        </h1>
+
+        <a
+            class="px-btn px-btn-primary"
+            href="{{ url_for('incidentes.nuevo') }}"
+        >
+
+            + Registrar evento
+
+        </a>
+
+    </header>
+
+    <!-- Buscador -->
+
+    <form class="px-card ev-barra">
+
+        <input
+            class="risk-input"
+            name="q"
+            aria-label="Buscar"
+            placeholder="Descripción o área"
+            value="{{ request.args.get('q','') }}"
+        >
+
+        <select
+            class="risk-input"
+            name="tipo"
+            aria-label="Tipo"
+        >
+
+            <option value="">
+                Todos los tipos
+            </option>
+
+            {% for t in ['Accidente','Incidente'] %}
+
+                <option
+                    {% if request.args.get('tipo')==t %}
+                        selected
+                    {% endif %}
+                >{{ t }}</option>
+
+            {% endfor %}
+
+        </select>
+
+        <button class="px-btn px-btn-primary">
+
+            Buscar
+
+        </button>
+
+        <a
+            class="risk-outline-btn"
+            href="{{ url_for('incidentes.index') }}"
+        >
+
+            Limpiar
+
+        </a>
+
+    </form>
+
+    <!-- Historial -->
+
+    <section class="px-card risk-table-card">
+
+        <div class="risk-table-header">
+
+            <strong>
+                Historial de eventos
+            </strong>
+
+            <span class="risk-counter">
+
+                {{ lista|length }} resultados
+
+            </span>
+
+        </div>
+
+        <div class="risk-table-wrapper">
+
+            <table class="risk-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Fecha y hora</th>
+
+                        <th>Tipo</th>
+
+                        <th>Descripción</th>
+
+                        <th>Área</th>
+
+                        <th>Participantes</th>
+
+                        <th>Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for e in lista %}
+
+                        <tr>
+
+                            <td>
+
+                                {{ e.fecha_hora.strftime('%d/%m/%Y %H:%M') }}
+
+                            </td>
+
+                            <td>
+
+                                <span
+                                    class="risk-tag
+                                    {{ 'risk-critical' if e.tipo=='Accidente' else 'risk-high' }}"
+                                >
+
+                                    {{ e.tipo }}
+
+                                </span>
+
+                            </td>
+
+                            <td class="risk-description">
+
+                                {{ e.descripcion }}
+
+                            </td>
+
+                            <td>
+
+                                {{ e.area.nombre }}
+
+                            </td>
+
+                            <td>
+
+                                {{ e.participantes|length }}
+
+                            </td>
+
+                            <td>
+
+                                <a
+                                    class="risk-outline-btn"
+                                    href="{{ url_for('incidentes.detalle', id=e.id) }}"
+                                >
+
+                                    Ver detalle
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="6">
+
+                                Sin eventos para estos filtros.
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    {% endblock %}
+
+</div>
+
+{% endblock %}

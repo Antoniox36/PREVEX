@@ -1,0 +1,71 @@
+/* =====================================================
+   PREVEX - Accidentes e incidentes laborales
+   ===================================================== */
+
+.ev-barra {
+
+    display: flex;
+
+    flex-direction: row;
+
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    padding: 22px;
+
+    margin-bottom: 24px;
+}
+
+.ev-barra .risk-input {
+
+    flex: 1 1 190px;
+}
+
+/* Listado de participantes */
+
+.ev-lista {
+
+    max-height: 490px;
+
+    overflow: auto;
+
+    padding-right: 10px;
+}
+
+.ev-persona {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #E2E8F0;
+
+    font-size: 0.9rem;
+}
+
+.ev-persona select {
+
+    width: 190px;
+
+    max-width: 100%;
+}
+
+/* Información del evento */
+
+.ev-info p {
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+
+    margin: 12px 0 24px;
+}

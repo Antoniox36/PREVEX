@@ -18,6 +18,10 @@ from app.controllers.empleado_controller import (
     empleados_bp
 )
 
+from app.controllers.incidente_controller import (
+    incidentes_bp
+)
+
 
 def registrar_controladores(app):
 
@@ -32,3 +36,5 @@ def registrar_controladores(app):
     app.register_blueprint(organizacion_bp)
 
     app.register_blueprint(empleados_bp)
+
+    app.register_blueprint(incidentes_bp)

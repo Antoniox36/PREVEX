@@ -1,0 +1,163 @@
+{% extends "incidentes/index.html" %}
+
+{% block evento %}
+
+<header class="px-page-header">
+
+    <h1 class="px-page-title">
+
+        {{ 'Editar' if e else 'Registrar' }} evento
+
+    </h1>
+
+    <a
+        class="risk-outline-btn"
+        href="{{ url_for('incidentes.index') }}"
+    >
+
+        Volver
+
+    </a>
+
+</header>
+
+<form
+    method="post"
+    id="evento"
+    data-mapa='{{ mapa|tojson }}'
+>
+
+    {{ form.hidden_tag() }}
+
+    <div class="risk-form-grid">
+
+        <!-- Información general -->
+
+        <section class="px-card risk-form-card">
+
+            <h2 class="px-card-title">
+
+                Información del evento
+
+            </h2>
+
+            {% for campo in [
+                form.tipo,
+                form.fecha_hora,
+                form.area_id,
+                form.riesgo_id,
+                form.descripcion,
+                form.accion_inmediata
+            ] %}
+
+                <div class="risk-field">
+
+                    {{ campo.label }}
+
+                    {{ campo(class="risk-input") }}
+
+                    {% for error in campo.errors %}
+
+                        <small class="text-danger">
+
+                            {{ error }}
+
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- Personal involucrado -->
+
+        <section class="px-card risk-form-card">
+
+            <h2 class="px-card-title">
+
+                Participantes
+
+                <span
+                    class="risk-counter"
+                    id="cantidad"
+                    aria-live="polite"
+                ></span>
+
+            </h2>
+
+            <p>
+
+                Asigne un rol a cada participante.
+                Deje en blanco a los demás.
+
+            </p>
+
+            <div class="ev-lista">
+
+                {% for x in personas %}
+
+                    <label class="ev-persona">
+
+                        <span>
+
+                            {{ x.nombre_completo }}
+                            ·
+                            {{ x.codigo }}
+
+                        </span>
+
+                        <select
+                            class="risk-input"
+                            name="rol_{{ x.id }}"
+                        >
+
+                            <option value="">
+                                Sin participación
+                            </option>
+
+                            {% for rol in opciones %}
+
+                                <option
+                                    {% if roles.get(x.id)==rol %}
+                                        selected
+                                    {% endif %}
+                                >{{ rol }}</option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </label>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <div class="risk-form-actions">
+
+        <button class="px-btn px-btn-primary">
+
+            Guardar evento
+
+        </button>
+
+    </div>
+
+</form>
+
+{% endblock %}
+
+{% block page_scripts %}
+
+<script
+    src="{{ url_for('static', filename='js/incidentes.js') }}"
+></script>
+
+{% endblock %}
