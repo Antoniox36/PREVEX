@@ -1,0 +1,65 @@
+/* =====================================================
+   PREVEX - Gestión de personal
+   ===================================================== */
+
+.emp-filtros,
+.emp-ficha {
+
+    display: flex;
+
+    flex-direction: row;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    padding: 24px;
+
+    gap: 16px;
+
+    margin-bottom: 24px;
+}
+
+.emp-filtros .risk-input {
+
+    flex: 1 1 170px;
+}
+
+/* Información del empleado */
+
+.emp-ficha > div {
+
+    flex: 1 1 260px;
+
+    overflow-wrap: anywhere;
+}
+
+.emp-ficha .org-info-icon {
+
+    font-size: 1.35rem;
+}
+
+/* Formulario */
+
+.emp-form {
+
+    max-width: 760px;
+
+    margin-top: 24px;
+}
+
+/* Historial */
+
+.emp-evento {
+
+    gap: 16px;
+
+    flex-wrap: wrap;
+
+    overflow-wrap: anywhere;
+}
+
+.emp-evento small {
+
+    color: #64748B;
+}

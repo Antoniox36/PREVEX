@@ -1,0 +1,269 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block page_title %}
+Personal
+{% endblock %}
+
+{% block page_styles %}
+
+{% for hoja in [
+    'dashboard',
+    'riesgos',
+    'organizacion',
+    'empleados'
+] %}
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/' ~ hoja ~ '.css') }}"
+    >
+
+{% endfor %}
+
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="risk-page">
+
+    {% block personal %}
+
+    <!-- Encabezado -->
+
+    <header class="px-page-header">
+
+        <h1 class="px-page-title">
+            Personal
+        </h1>
+
+        {% if current_user.es_administrador %}
+
+            <a
+                class="px-btn px-btn-primary"
+                href="{{ url_for('empleados.editar') }}"
+            >
+
+                + Registrar empleado
+
+            </a>
+
+        {% endif %}
+
+    </header>
+
+    <!-- Filtros -->
+
+    <form class="px-card emp-filtros">
+
+        <input
+            class="risk-input"
+            name="q"
+            placeholder="Código o nombre"
+            aria-label="Buscar"
+            value="{{ request.args.get('q','') }}"
+        >
+
+        {% for campo, etiqueta, opciones in [
+            ('area_id','Áreas',areas),
+            ('puesto_id','Puestos',puestos)
+        ] %}
+
+            <select
+                class="risk-input"
+                name="{{ campo }}"
+                aria-label="{{ etiqueta }}"
+            >
+
+                <option value="">
+
+                    {{ etiqueta }} · Todas las opciones
+
+                </option>
+
+                {% for x in opciones %}
+
+                    <option
+                        value="{{ x.id }}"
+                        {% if request.args.get(campo)==x.id|string %}
+                            selected
+                        {% endif %}
+                    >
+
+                        {{ x.nombre }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        {% endfor %}
+
+        <select
+            class="risk-input"
+            name="estado"
+            aria-label="Estado"
+        >
+
+            <option value="">
+                Todos los estados
+            </option>
+
+            {% for v,t in [
+                ('1','Activos'),
+                ('0','Inactivos')
+            ] %}
+
+                <option
+                    value="{{ v }}"
+                    {% if request.args.get('estado')==v %}
+                        selected
+                    {% endif %}
+                >
+
+                    {{ t }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button class="px-btn px-btn-primary">
+
+            Buscar
+
+        </button>
+
+        <a
+            class="risk-outline-btn"
+            href="{{ url_for('empleados.index') }}"
+        >
+
+            Limpiar
+
+        </a>
+
+    </form>
+
+    <!-- Directorio de empleados -->
+
+    <section class="px-card risk-table-card">
+
+        <div class="risk-table-header">
+
+            <strong>
+                Directorio de personal
+            </strong>
+
+            <span class="risk-counter">
+
+                {{ lista|length }} resultados
+
+            </span>
+
+        </div>
+
+        <div class="risk-table-wrapper">
+
+            <table class="risk-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Empleado</th>
+
+                        <th>Área</th>
+
+                        <th>Puesto</th>
+
+                        <th>Estado</th>
+
+                        <th>Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for e in lista %}
+
+                        <tr>
+
+                            <td>
+
+                                <strong>
+                                    {{ e.nombre_completo }}
+                                </strong>
+
+                                <br>
+
+                                {{ e.codigo }}
+
+                            </td>
+
+                            <td>
+                                {{ e.area.nombre }}
+                            </td>
+
+                            <td>
+                                {{ e.puesto.nombre }}
+                            </td>
+
+                            <td>
+
+                                <span
+                                    class="risk-status
+                                    {{ 'status-controlled' if e.activo else 'status-open' }}"
+                                >
+
+                                    {{ e.estado }}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <a
+                                    class="risk-outline-btn"
+                                    href="{{ url_for('empleados.expediente', id=e.id) }}"
+                                >
+
+                                    Ver expediente
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="5">
+
+                                Sin resultados para estos filtros.
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    {% endblock %}
+
+</div>
+
+{% endblock %}

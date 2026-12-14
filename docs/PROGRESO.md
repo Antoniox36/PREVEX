@@ -2,9 +2,9 @@
 
 Última actualización: 14 de diciembre de 2026.
 
-Fase actual: 9.1 - Gestión de áreas y puestos completada.
+Fase actual: 9 - Gestión de personal y organización completada.
 
-Siguiente fase: 9.2 - Gestión de empleados.
+Siguiente fase: 10 - Accidentes e incidentes laborales.
 
 ## Convenciones
 
@@ -339,9 +339,39 @@ Escala interna utilizada para la demostración académica.
 - [x] Verificación visual.
 - [x] 62 pruebas automatizadas superadas.
 
-Pendiente de refinamiento:
+### Fase 9.2. Gestión de empleados
 
-- Completar descripciones y ubicaciones demostrativas.
+- [x] Directorio de empleados.
+- [x] Registro y edición.
+- [x] Código único de empleado.
+- [x] Asignación de áreas y puestos.
+- [x] Búsqueda por código y nombre.
+- [x] Filtros por área, puesto y estado.
+- [x] Activación y desactivación.
+- [x] Protección de cuentas vinculadas.
+- [x] Restricciones administrativas.
+
+### Fase 9.3. Expediente laboral
+
+- [x] Información individual del trabajador.
+- [x] Historial de accidentes e incidentes.
+- [x] Historial de equipos entregados.
+- [x] Inspecciones a cargo.
+- [x] Medidas correctivas asignadas.
+- [x] Integración con la base de datos.
+- [x] Presentación cronológica de registros.
+
+### Fase 9.4. Integración y verificación
+
+- [x] Integración con el menú lateral.
+- [x] Verificación visual de expedientes.
+- [x] Pruebas automatizadas del módulo.
+- [x] Corrección de navegación del menú Personal.
+
+### Mejoras pendientes
+
+- Completar descripciones organizacionales.
+- Refinar presentación del formulario de empleados.
 
 ## Fase 10. Accidentes e incidentes
 

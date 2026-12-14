@@ -1,0 +1,67 @@
+{% extends "empleados/index.html" %}
+
+{% block personal %}
+
+<h1 class="px-page-title">
+
+    {{ 'Editar' if e else 'Registrar' }} empleado
+
+</h1>
+
+<form
+    method="post"
+    class="px-card risk-form-card emp-form"
+>
+
+    {{ form.hidden_tag() }}
+
+    {% for campo in [
+        form.codigo,
+        form.nombres,
+        form.apellidos,
+        form.area_id,
+        form.puesto_id
+    ] %}
+
+        <div class="risk-field">
+
+            {{ campo.label }}
+
+            {{ campo(class="risk-input") }}
+
+            {% for error in campo.errors %}
+
+                <span class="text-danger">
+
+                    {{ error }}
+
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+    {% endfor %}
+
+    <div class="risk-form-actions">
+
+        <a
+            class="risk-outline-btn"
+            href="{{ url_for('empleados.index') }}"
+        >
+
+            Cancelar
+
+        </a>
+
+        <button class="px-btn px-btn-primary">
+
+            Guardar empleado
+
+        </button>
+
+    </div>
+
+</form>
+
+{% endblock %}

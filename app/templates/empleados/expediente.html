@@ -1,0 +1,159 @@
+{% extends "empleados/index.html" %}
+
+{% block personal %}
+
+<header class="px-page-header">
+
+    <h1 class="px-page-title">
+        Expediente laboral
+    </h1>
+
+    <a
+        class="risk-outline-btn"
+        href="{{ url_for('empleados.index') }}"
+    >
+
+        Volver a Personal
+
+    </a>
+
+</header>
+
+<!-- Información del empleado -->
+
+<section class="px-card emp-ficha">
+
+    <strong class="org-info-icon">
+
+        {{ e.nombres[0] }}{{ e.apellidos[0] }}
+
+    </strong>
+
+    <div>
+
+        <h2 class="px-card-title">
+
+            {{ e.nombre_completo }}
+
+        </h2>
+
+        {{ e.codigo }}
+        ·
+        {{ e.area.nombre }}
+        ·
+        {{ e.puesto.nombre }}
+        ·
+        {{ e.estado }}
+
+    </div>
+
+    {% if current_user.es_administrador %}
+
+        <a
+            class="risk-outline-btn"
+            href="{{ url_for('empleados.editar', id=e.id) }}"
+        >
+
+            Editar
+
+        </a>
+
+        {% if e.usuario %}
+
+            <small>
+
+                Cuenta vinculada · Estado protegido
+
+            </small>
+
+        {% else %}
+
+            <form
+                method="post"
+                action="{{ url_for('empleados.estado', id=e.id) }}"
+                onsubmit="return confirm('¿Confirmar cambio de estado del empleado?')"
+            >
+
+                {{ accion.hidden_tag() }}
+
+                <button class="px-btn px-btn-primary">
+
+                    {{ 'Desactivar' if e.activo else 'Reactivar' }}
+
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    {% endif %}
+
+</section>
+
+<!-- Historial laboral -->
+
+<section class="dashboard-grid">
+
+    {% for titulo, filas in grupos.items() %}
+
+        <article class="px-card">
+
+            <div class="px-card-header">
+
+                <h2 class="px-card-title">
+
+                    {{ titulo }}
+
+                </h2>
+
+                <span class="risk-counter">
+
+                    {{ filas|length }}
+
+                </span>
+
+            </div>
+
+            {% for fecha, detalle, nota in filas %}
+
+                <div class="dashboard-list-item emp-evento">
+
+                    <div>
+
+                        {{ detalle }}
+
+                        <br>
+
+                        <small>
+
+                            {{ nota }}
+
+                        </small>
+
+                    </div>
+
+                    <strong>
+
+                        {{ fecha.strftime('%d/%m/%Y') }}
+
+                    </strong>
+
+                </div>
+
+            {% else %}
+
+                <p class="text-secondary mt-3">
+
+                    Sin registros.
+
+                </p>
+
+            {% endfor %}
+
+        </article>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}
