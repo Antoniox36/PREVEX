@@ -437,19 +437,41 @@ Renovación programada para el 14 de junio de 2027.
 
 ## Fase 12. Inspecciones y hallazgos
 
-- [ ] Programación.
-- [ ] Registro de resultados.
-- [ ] Hallazgos.
-- [ ] Vinculación con riesgos.
+- [x] Programación de inspecciones.
+- [x] Asignación de inspectores activos.
+- [x] Selección de áreas activas.
+- [x] Validación de fechas.
+- [x] Registro de resultados.
+- [x] Registro de observaciones.
+- [x] Registro de hallazgos.
+- [x] Vinculación con riesgos del área.
+- [x] Consulta del historial de inspecciones.
+- [x] Búsqueda dinámica.
+- [x] Integración con expedientes laborales.
+- [x] Integración con notificaciones.
+- [x] Generación de medidas desde hallazgos.
+- [x] Pruebas automatizadas implementadas.
+- [x] Validación manual del flujo principal.
 
 ## Fase 13. Medidas correctivas
 
-- [ ] Registro.
-- [ ] Responsables.
-- [ ] Seguimiento.
-- [ ] Soluciones.
-- [ ] Verificación.
-- [ ] Vencimientos.
+- [x] Registro de medidas correctivas.
+- [x] Asociación con riesgos.
+- [x] Asociación con incidentes.
+- [x] Asociación con hallazgos.
+- [x] Asignación de responsables.
+- [x] Registro de fechas límite.
+- [x] Seguimiento de estados.
+- [x] Registro de soluciones.
+- [x] Verificación administrativa.
+- [x] Identificación de vencimientos.
+- [x] Restricción de cierre por roles.
+- [x] Confirmación antes del cierre.
+- [x] Registro del empleado verificador.
+- [x] Integración con expedientes laborales.
+- [x] Integración con indicadores generales.
+- [x] Pruebas automatizadas implementadas.
+- [x] Validación manual del flujo principal.
 
 ## Fase 14. Reportes y estadísticas
 

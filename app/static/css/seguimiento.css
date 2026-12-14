@@ -1,0 +1,86 @@
+/* ==========================================
+   PREVEX
+   INSPECCIONES Y MEDIDAS CORRECTIVAS
+========================================== */
+
+.seg {
+
+    display: grid;
+
+    gap: 18px;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==========================================
+   REGISTROS
+========================================== */
+
+.seg .seg-fila {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 20px 24px;
+
+    flex-wrap: wrap;
+
+}
+
+
+.seg-fila > div {
+
+    flex: 1 1 280px;
+
+    min-width: 0;
+
+}
+
+
+/* ==========================================
+   FORMULARIOS
+========================================== */
+
+.seg .risk-form-card {
+
+    width: 100%;
+
+    max-width: 920px;
+
+    align-items: flex-start;
+
+}
+
+
+.seg .risk-field {
+
+    width: 100%;
+
+    min-width: 0;
+
+}
+
+
+.seg textarea.risk-input {
+
+    min-height: 120px;
+
+}
+
+
+/* ==========================================
+   FILTROS
+========================================== */
+
+.seg [hidden] {
+
+    display: none !important;
+
+}

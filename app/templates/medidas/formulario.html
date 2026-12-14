@@ -1,0 +1,27 @@
+{% extends "inspecciones/formulario.html" %}
+
+{% block ayuda %}
+
+<div class="alert alert-info mb-0">
+
+    {% if medida %}
+
+        {{ medida.descripcion }}
+
+        ·
+
+        La ejecución quedará registrada
+        con la fecha de hoy.
+
+    {% else %}
+
+        Elige un solo origen.
+
+        La medida quedará pendiente hasta
+        que se registre la solución.
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "inspecciones/index.html" %}
+
+{% block seguimiento %}
+
+<form
+    class="px-card risk-form-card"
+    method="post"
+>
+
+    {{ f.hidden_tag() }}
+
+
+    {% block ayuda %}
+    {% endblock %}
+
+
+    {% for campo in f
+        if campo.type not in [
+            'HiddenField',
+            'CSRFTokenField'
+        ]
+    %}
+
+        <div class="risk-field">
+
+            {{ campo.label }}
+
+            {{ campo(class="risk-input") }}
+
+        </div>
+
+    {% endfor %}
+
+
+    {% for errores in f.errors.values() %}
+
+        <div
+            role="alert"
+            class="text-danger"
+        >
+
+            {{ errores|join(' ') }}
+
+        </div>
+
+    {% endfor %}
+
+
+    <button
+        type="submit"
+        class="px-btn px-btn-primary"
+    >
+        Guardar
+    </button>
+
+</form>
+
+{% endblock %}

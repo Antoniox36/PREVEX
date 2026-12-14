@@ -1,0 +1,130 @@
+{% extends "inspecciones/index.html" %}
+
+{% block seguimiento %}
+
+<section class="px-card risk-form-card">
+
+    <h2 class="px-card-title">
+
+        {{ i.area.nombre }}
+
+        ·
+
+        {{ i.estado }}
+
+    </h2>
+
+
+    <div>
+
+        {{ i.inspector.nombre_completo }}
+
+        · Programada para
+
+        {{ i.fecha_programada.strftime('%d/%m/%Y') }}
+
+    </div>
+
+
+    {% if i.fecha_realizada %}
+
+        <div>
+
+            Realizada el
+
+            {{ i.fecha_realizada.strftime('%d/%m/%Y') }}
+
+            ·
+
+            {{ i.observaciones }}
+
+        </div>
+
+        <a
+            class="px-btn px-btn-primary"
+            href="{{ url_for('.hallazgo', id=i.id) }}"
+        >
+            Registrar hallazgo
+        </a>
+
+    {% elif i.fecha_programada <= hoy %}
+
+        <a
+            class="px-btn px-btn-primary"
+            href="{{ url_for('.realizar', id=i.id) }}"
+        >
+            Registrar realización
+        </a>
+
+    {% else %}
+
+        <div>
+
+            Podrás registrar la realización
+            desde la fecha programada.
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+{% if i.fecha_realizada %}
+
+    <h2 class="px-card-title">
+
+        Hallazgos ({{ i.hallazgos|length }})
+
+    </h2>
+
+
+    {% for h in i.hallazgos %}
+
+        <article class="px-card seg-fila">
+
+            <div>
+
+                <strong>
+
+                    #{{ h.id }}
+
+                    ·
+
+                    {{ h.descripcion }}
+
+                </strong>
+
+                {% if h.riesgo %}
+
+                    <br>
+
+                    Riesgo asociado ·
+
+                    {{ h.riesgo.descripcion }}
+
+                {% endif %}
+
+            </div>
+
+
+            <a
+                class="risk-outline-btn"
+                href="{{ url_for('medidas.nueva', origen='hallazgo:' ~ h.id) }}"
+            >
+                Asignar medida
+            </a>
+
+        </article>
+
+    {% else %}
+
+        <p>
+            Sin hallazgos registrados.
+        </p>
+
+    {% endfor %}
+
+{% endif %}
+
+{% endblock %}

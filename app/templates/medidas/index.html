@@ -1,0 +1,71 @@
+{% extends "inspecciones/index.html" %}
+
+{% block seguimiento %}
+
+{% for m in filas %}
+
+    <article class="px-card seg-fila">
+
+        <div>
+
+            <strong>
+
+                #{{ m.id }}
+
+                ·
+
+                {{ m.descripcion }}
+
+            </strong>
+
+            <br>
+
+            {{ m.responsable.nombre_completo }}
+
+        </div>
+
+
+        <span>
+
+            Plazo ·
+
+            {{ m.fecha_limite.strftime('%d/%m/%Y') }}
+
+        </span>
+
+
+        <span
+            class="risk-tag {{
+                'risk-critical'
+                if m.vencida(hoy)
+                else 'risk-low'
+                if m.fecha_verificacion
+                else 'risk-moderate'
+            }}"
+        >
+
+            {{ m.estado }}
+
+            {{ ' · Vencida' if m.vencida(hoy) else '' }}
+
+        </span>
+
+
+        <a
+            class="risk-outline-btn"
+            href="{{ url_for('.detalle', id=m.id) }}"
+        >
+            Ver detalle
+        </a>
+
+    </article>
+
+{% else %}
+
+    <p>
+        Sin medidas.
+    </p>
+
+{% endfor %}
+
+{% endblock %}

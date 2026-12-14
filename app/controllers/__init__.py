@@ -26,6 +26,14 @@ from app.controllers.equipo_controller import (
     equipos_bp
 )
 
+from app.controllers.inspeccion_controller import (
+    inspecciones_bp
+)
+
+from app.controllers.medida_controller import (
+    medidas_bp
+)
+
 
 def registrar_controladores(app):
 
@@ -44,3 +52,7 @@ def registrar_controladores(app):
     app.register_blueprint(incidentes_bp)
 
     app.register_blueprint(equipos_bp)
+
+    app.register_blueprint(inspecciones_bp)
+
+    app.register_blueprint(medidas_bp)
